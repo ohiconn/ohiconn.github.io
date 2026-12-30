@@ -4,1050 +4,873 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090909">
-<meta name="description" content="ICONN BEATS — Premium instrumentals. Find your sound.">
-<title>ICONN — Beat Store</title>
-
+<meta name="theme-color" content="#09070d">
+<title>ICONN BEATS® | Premium Instrumentals</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
-  --bg:#090909;
-  --panel:#111016;
-  --purple:#a855f7;
-  --purple-light:#c084fc;
-  --gold:#c5a46d;
-  --white:#f7f5fa;
-  --muted:#96909f;
-  --border:rgba(255,255,255,.09);
+  --bg: #09070d;
+  --panel: #12101a;
+  --panel2: #181421;
+  --purple: #a855f7;
+  --purple2: #7026b9;
+  --gold: #d7b879;
+  --white: #f7f4fb;
+  --muted: #9c95a8;
+  --border: rgba(255,255,255,.09);
 }
 
-* {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
-}
+* { box-sizing: border-box; margin: 0; padding: 0; }
 
-html { scroll-behavior:smooth; }
+html { scroll-behavior: smooth; }
 
 body {
-  background:var(--bg);
-  color:var(--white);
-  font-family:'DM Sans',sans-serif;
-  line-height:1.6;
-  padding-bottom:105px;
+  background: var(--bg);
+  color: var(--white);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
 }
 
-a {
-  color:inherit;
-  text-decoration:none;
-}
+a { color: inherit; text-decoration: none; }
 
-.container {
-  width:min(1120px,90%);
-  margin:auto;
-}
-
-/* HEADER */
+button { font: inherit; }
 
 header {
-  position:sticky;
-  top:0;
-  z-index:10;
-  background:rgba(9,9,9,.92);
-  backdrop-filter:blur(16px);
-  border-bottom:1px solid var(--border);
-}
-
-.nav {
-  min-height:82px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
+  height: 78px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+  background: rgba(9,7,13,.92);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  backdrop-filter: blur(15px);
 }
 
 .logo {
-  font-family:'Space Grotesk',sans-serif;
-  font-size:29px;
-  font-weight:700;
-  letter-spacing:4px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 3px;
 }
 
-.logo span {
-  color:var(--purple-light);
-}
+.logo span { color: var(--gold); }
 
-nav {
-  display:flex;
-  gap:30px;
-}
+nav { display: flex; gap: 30px; }
 
 nav a {
-  font-size:12px;
-  letter-spacing:1px;
-  color:#c7c2ce;
-  transition:.2s;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #c6bfce;
+  transition: .25s;
 }
 
-nav a:hover {
-  color:var(--purple-light);
-}
-
-/* HERO */
+nav a:hover { color: var(--gold); }
 
 .hero {
-  min-height:570px;
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  align-items:center;
-  gap:55px;
-  padding:75px 0 100px;
+  min-height: 610px;
+  padding: 100px 8%;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 75% 50%, rgba(116,39,174,.22), transparent 43%),
+    linear-gradient(120deg,#09070d,#100b19 60%,#0b0810);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  width: 440px;
+  height: 440px;
+  right: 12%;
+  top: 50%;
+  transform: translateY(-50%) rotate(18deg);
+  border: 1px solid rgba(192,139,255,.18);
+  box-shadow: 0 0 100px rgba(139,53,220,.13), inset 0 0 80px rgba(139,53,220,.08);
+  border-radius: 48%;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
 }
 
 .eyebrow {
-  color:var(--purple-light);
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:3px;
-  text-transform:uppercase;
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 5px;
+  margin-bottom: 22px;
 }
 
 .hero h1 {
-  font-family:'Space Grotesk',sans-serif;
-  font-size:clamp(65px,9vw,112px);
-  line-height:.9;
-  letter-spacing:-6px;
-  margin:24px 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(58px,9vw,108px);
+  letter-spacing: -7px;
+  line-height: .95;
+  font-weight: 700;
 }
 
 .hero h1 span {
-  color:var(--purple-light);
+  color: transparent;
+  -webkit-text-stroke: 1px var(--gold);
 }
 
 .hero p {
-  color:var(--muted);
-  max-width:440px;
-  font-size:16px;
-  line-height:1.9;
+  color: #b6adbf;
+  line-height: 1.8;
+  max-width: 440px;
+  margin: 27px 0 35px;
+  font-size: 14px;
 }
 
 .primary-btn {
-  display:inline-block;
-  margin-top:30px;
-  background:var(--purple);
-  color:white;
-  padding:16px 25px;
-  border-radius:4px;
-  font-size:12px;
-  font-weight:800;
-  letter-spacing:1px;
-  transition:.2s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 27px;
+  background: linear-gradient(110deg,#a855f7,#7628b6);
+  color: white;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 700;
+  border: 0;
+  cursor: pointer;
+  transition: .25s;
 }
 
 .primary-btn:hover {
-  background:#9333ea;
-  transform:translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(168,85,247,.25);
 }
 
-/* ARTWORK */
-
-.art {
-  min-height:390px;
-  border:1px solid rgba(192,132,252,.25);
-  border-radius:6px;
-  background:
-    radial-gradient(ellipse at 60% 40%,rgba(168,85,247,.35),transparent 50%),
-    radial-gradient(ellipse at 20% 90%,rgba(197,164,109,.13),transparent 45%),
-    linear-gradient(135deg,#19121f,#090909);
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  position:relative;
-  overflow:hidden;
+.section {
+  padding: 95px 8%;
+  scroll-margin-top: 80px;
 }
 
-.art-letter {
-  font-family:Georgia,serif;
-  font-size:230px;
-  color:rgba(220,190,255,.9);
-  text-shadow:0 0 70px rgba(168,85,247,.4);
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 40px;
 }
 
-.art-caption {
-  position:absolute;
-  bottom:25px;
-  left:25px;
-  color:var(--gold);
-  font-size:10px;
-  letter-spacing:4px;
+.section-label {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 4px;
+  margin-bottom: 12px;
 }
 
-/* SECTIONS */
-
-section {
-  padding:75px 0;
+.section-heading h2 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(32px,5vw,47px);
+  letter-spacing: -1.5px;
 }
 
-.section-head {
-  display:flex;
-  justify-content:space-between;
-  align-items:end;
-  gap:20px;
-  margin-bottom:35px;
+.section-heading p {
+  color: var(--muted);
+  font-size: 12px;
 }
 
-.section-head h2 {
-  font-family:'Space Grotesk',sans-serif;
-  font-size:38px;
-  letter-spacing:-1.5px;
+.beats-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 13px;
 }
 
-.section-head p {
-  color:var(--muted);
-  font-size:13px;
+.beat-card {
+  background: linear-gradient(130deg,#171320,#100e16);
+  border: 1px solid var(--border);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  transition: .25s;
+  min-width: 0;
 }
 
-/* BEAT COLLECTION */
-
-.beat-grid {
-  display:grid;
-  grid-template-columns:repeat(2,1fr);
-  gap:13px;
+.beat-card:hover {
+  border-color: rgba(168,85,247,.45);
+  transform: translateY(-2px);
 }
 
-.beat {
-  border:1px solid var(--border);
-  background:var(--panel);
-  border-radius:5px;
-  padding:19px;
-  display:flex;
-  align-items:center;
-  gap:16px;
-  transition:
-    transform .22s ease,
-    border-color .22s ease,
-    box-shadow .22s ease,
-    background .22s ease;
+.beat-card.selected {
+  border-color: var(--purple);
+  box-shadow: 0 0 22px rgba(168,85,247,.16);
+  background: linear-gradient(130deg,#21142e,#130e1c);
 }
 
-.beat:hover {
-  border-color:rgba(168,85,247,.5);
-  transform:translateY(-2px);
+.beat-play {
+  width: 43px;
+  height: 43px;
+  flex: 0 0 43px;
+  border-radius: 50%;
+  border: 1px solid rgba(215,184,121,.5);
+  background: transparent;
+  color: var(--gold);
+  cursor: pointer;
+  font-size: 14px;
+  transition: .2s;
 }
 
-.beat.active {
-  border-color:var(--purple-light);
-  background:linear-gradient(
-    110deg,
-    rgba(168,85,247,.19),
-    rgba(192,132,252,.07)
-  );
-  box-shadow:
-    0 0 0 1px rgba(192,132,252,.35),
-    0 0 22px rgba(168,85,247,.18);
-  transform:scale(1.015);
+.beat-play:hover {
+  background: var(--purple);
+  color: white;
+  border-color: var(--purple);
 }
 
-.play {
-  width:43px;
-  height:43px;
-  flex-shrink:0;
-  border:1px solid rgba(192,132,252,.5);
-  background:rgba(168,85,247,.12);
-  color:var(--purple-light);
-  border-radius:50%;
-  cursor:pointer;
-  font-size:15px;
-  transition:.2s;
-}
-
-.play:hover,
-.beat.active .play {
-  background:var(--purple);
-  color:white;
-  border-color:var(--purple-light);
-}
-
-.beat-info {
-  flex:1;
-  min-width:0;
-}
+.beat-info { flex: 1; min-width: 0; }
 
 .beat-info h3 {
-  font-family:'Space Grotesk',sans-serif;
-  font-size:16px;
-  letter-spacing:.5px;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 15px;
+  letter-spacing: 1px;
+  margin-bottom: 7px;
 }
 
 .beat-meta {
-  color:var(--muted);
-  font-size:11px;
-  margin-top:4px;
-  letter-spacing:.5px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 1px;
 }
 
 .beat-price {
-  text-align:right;
-  white-space:nowrap;
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  text-align: right;
 }
-
-.beat-price small {
-  display:block;
-  color:var(--muted);
-  font-size:9px;
-  letter-spacing:1px;
-}
-
-.beat-price strong {
-  color:var(--gold);
-  font-size:16px;
-}
-
-/* LICENSES */
 
 .licenses {
-  background:linear-gradient(180deg,#0d0b10,#100d14);
-  border-top:1px solid var(--border);
-  border-bottom:1px solid var(--border);
+  background: #0e0b14;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
 }
 
 .license-grid {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:16px;
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 17px;
 }
 
-.license {
-  border:1px solid var(--border);
-  background:#111016;
-  padding:30px 24px;
-  border-radius:5px;
+.license-card {
+  background: linear-gradient(145deg,#191421,#100d16);
+  border: 1px solid var(--border);
+  padding: 30px 25px;
+  position: relative;
 }
 
-.license.featured {
-  border-color:var(--purple);
-  box-shadow:0 0 35px rgba(168,85,247,.1);
+.license-card.featured {
+  border-color: rgba(168,85,247,.65);
+  box-shadow: 0 0 30px rgba(168,85,247,.09);
 }
 
-.license h3 {
-  font-family:'Space Grotesk',sans-serif;
-  font-size:19px;
+.popular {
+  color: var(--gold);
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin-bottom: 17px;
 }
 
-.license .price {
-  font-size:32px;
-  font-weight:800;
-  margin:17px 0;
+.license-card h3 {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 19px;
+  letter-spacing: 1px;
 }
 
-.license ul {
-  list-style:none;
-  color:var(--muted);
-  font-size:13px;
-  line-height:2.3;
+.license-price {
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 35px;
+  font-weight: 700;
+  margin: 20px 0;
 }
 
-.license ul li::before {
-  content:"✦ ";
-  color:var(--purple-light);
+.license-price span {
+  color: var(--muted);
+  font-size: 12px;
 }
 
-.license a {
-  display:block;
-  text-align:center;
-  margin-top:25px;
-  padding:12px;
-  border:1px solid var(--purple);
-  color:var(--purple-light);
-  font-size:11px;
-  font-weight:700;
-  letter-spacing:1px;
+.license-card ul {
+  list-style: none;
+  color: #b9b1c2;
+  font-size: 12px;
+  line-height: 2.5;
+  margin-bottom: 24px;
 }
 
-.license a:hover {
-  background:var(--purple);
-  color:white;
+.license-card li::before {
+  content: "✦";
+  color: var(--gold);
+  margin-right: 10px;
 }
 
-.note {
-  color:var(--muted);
-  font-size:12px;
-  margin-top:25px;
-  line-height:1.8;
+.license-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  border: 1px solid rgba(215,184,121,.5);
+  color: var(--gold);
+  padding: 14px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  transition: .2s;
 }
 
-/* CONTACT */
+.license-btn:hover {
+  background: var(--purple);
+  border-color: var(--purple);
+  color: white;
+}
+
+.license-note {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.8;
+  margin-top: 25px;
+}
 
 .contact {
-  text-align:center;
-  padding:95px 0;
+  text-align: center;
+  padding-bottom: 145px;
 }
 
 .contact h2 {
-  font-family:'Space Grotesk',sans-serif;
-  font-size:42px;
-  margin:15px 0;
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: clamp(35px,6vw,55px);
+  margin-bottom: 15px;
 }
 
-.contact p {
-  color:var(--muted);
+.contact > p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 35px;
 }
 
-.contact a.email {
-  display:inline-block;
-  color:var(--purple-light);
-  margin-top:20px;
+.contact-links {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
-/* FOOTER */
+.contact-link {
+  min-width: 250px;
+  padding: 18px 22px;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+  letter-spacing: .5px;
+  transition: .25s;
+}
+
+.contact-link:hover {
+  border-color: var(--purple);
+  color: var(--gold);
+  transform: translateY(-2px);
+}
+
+.instagram-icon {
+  width: 19px;
+  height: 19px;
+  flex: 0 0 19px;
+}
 
 footer {
-  border-top:1px solid var(--border);
-  padding:25px 0;
-  color:var(--muted);
-  font-size:11px;
-  letter-spacing:1px;
+  border-top: 1px solid var(--border);
+  padding: 27px 8% 115px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: #777080;
+  font-size: 10px;
+  letter-spacing: 1px;
 }
 
-.footer-inner {
-  display:flex;
-  justify-content:space-between;
-  gap:20px;
+.footer-logo {
+  color: var(--white);
+  font-family: 'Space Grotesk',sans-serif;
+  font-weight: 700;
+  letter-spacing: 2px;
+  font-size: 15px;
 }
-
-/* FIXED AUDIO PLAYER */
 
 .player {
-  position:fixed;
-  bottom:0;
-  left:0;
-  width:100%;
-  z-index:20;
-  background:rgba(15,13,19,.97);
-  border-top:1px solid rgba(168,85,247,.4);
-  padding:13px 5%;
-  display:grid;
-  grid-template-columns:auto auto minmax(100px,1fr) auto;
-  align-items:center;
-  gap:17px;
-  backdrop-filter:blur(15px);
+  position: fixed;
+  z-index: 50;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  min-height: 82px;
+  padding: 13px 5%;
+  background: rgba(15,12,21,.97);
+  border-top: 1px solid rgba(168,85,247,.4);
+  backdrop-filter: blur(20px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 25px;
+}
+
+.player-track { min-width: 0; }
+
+.player-track strong {
+  display: block;
+  font-size: 12px;
+  letter-spacing: 1px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.player-track span {
+  color: var(--muted);
+  font-size: 10px;
 }
 
 .player-controls {
-  display:flex;
-  align-items:center;
-  gap:13px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
 }
 
 .player-controls button {
-  background:transparent;
-  border:0;
-  color:#e8d9fa;
-  cursor:pointer;
-  font-size:19px;
-  width:30px;
-  height:38px;
-  transition:.2s;
+  background: none;
+  color: var(--white);
+  border: 0;
+  cursor: pointer;
+  font-size: 17px;
 }
 
-.player-controls button:hover {
-  color:var(--purple-light);
+.player-controls .main-play {
+  width: 40px;
+  height: 40px;
+  background: var(--purple);
+  border-radius: 50%;
+  font-size: 15px;
 }
 
-#mainPlay {
-  background:var(--purple);
-  color:white;
-  width:42px;
-  height:42px;
-  border-radius:50%;
-  font-size:17px;
+.timeline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-self: end;
+  width: 100%;
+  max-width: 250px;
+  color: var(--muted);
+  font-size: 10px;
 }
 
-#mainPlay:hover {
-  background:#9333ea;
-}
-
-.player-info {
-  min-width:105px;
-  overflow:hidden;
-}
-
-.player-info strong {
-  display:block;
-  font-size:12px;
-  white-space:nowrap;
-  overflow:hidden;
-  text-overflow:ellipsis;
-}
-
-.player-info span {
-  color:var(--muted);
-  font-size:10px;
-}
-
-.player-timeline {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  min-width:0;
-}
-
-.player-time {
-  color:var(--muted);
-  font-size:10px;
-  min-width:35px;
-  font-variant-numeric:tabular-nums;
-}
-
-#seekSlider {
-  flex:1;
-  width:100%;
-  accent-color:var(--purple-light);
-  cursor:pointer;
-  height:5px;
-  min-width:50px;
-}
-
-.player-status {
-  color:var(--gold);
-  font-size:10px;
-  letter-spacing:1px;
-  white-space:nowrap;
-}
-
-.player audio {
-  display:none;
-}
-
-/* RESPONSIVE */
-
-@media(max-width:850px) {
-  .player {
-    grid-template-columns:auto minmax(0,1fr);
-    gap:8px 12px;
-    padding:10px 4%;
-  }
-
-  .player-controls {
-    grid-row:1;
-    grid-column:1;
-    gap:7px;
-  }
-
-  .player-info {
-    grid-row:1;
-    grid-column:2;
-  }
-
-  .player-timeline {
-    grid-row:2;
-    grid-column:1 / -1;
-  }
-
-  .player-status {
-    display:none;
-  }
-
-  body {
-    padding-bottom:105px;
-  }
+.timeline input {
+  width: 100%;
+  accent-color: var(--purple);
+  cursor: pointer;
 }
 
 @media(max-width:750px) {
-  nav { gap:13px; }
-  nav a { font-size:10px; }
-  .logo { font-size:23px; }
-
-  .hero {
-    grid-template-columns:1fr;
-    padding:65px 0;
-    gap:35px;
+  header { padding: 0 5%; height: 70px; }
+  .logo { font-size: 20px; }
+  nav { gap: 13px; }
+  nav a { font-size: 9px; letter-spacing: 1px; }
+  .hero { min-height: 530px; padding: 85px 7%; }
+  .hero::after { right: -230px; opacity: .6; }
+  .hero h1 { letter-spacing: -4px; }
+  .section { padding: 70px 6%; }
+  .beats-grid { grid-template-columns: 1fr; }
+  .license-grid { grid-template-columns: 1fr; }
+  .section-heading { align-items: start; flex-direction: column; }
+  .player {
+    grid-template-columns: 1fr auto;
+    gap: 12px;
+    padding: 12px 5%;
   }
-
-  .art { min-height:270px; }
-  .art-letter { font-size:170px; }
-
-  .beat-grid { grid-template-columns:1fr; }
-  .license-grid { grid-template-columns:1fr; }
-
-  .section-head h2 { font-size:30px; }
+  .timeline {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    max-width: none;
+  }
+  .player-controls { gap: 14px; }
+  footer { padding-bottom: 125px; }
 }
 
-@media(max-width:430px) {
-  nav { gap:9px; }
-  nav a { font-size:9px; }
-  .logo { letter-spacing:2px; }
-
-  .beat {
-    padding:13px;
-    gap:10px;
-  }
-
-  .beat-info h3 { font-size:14px; }
-  .beat-price strong { font-size:14px; }
+@media(max-width:420px) {
+  nav { gap: 9px; }
+  nav a { font-size: 8px; }
+  .beat-card { padding: 15px; gap: 12px; }
+  .beat-price { font-size: 8px; }
+  .contact-link { min-width: 100%; }
 }
 </style>
 </head>
-
 <body>
 
 <header>
-  <div class="container nav">
-    <a href="#home" class="logo">ICONN<span>®</span></a>
-
-    <nav>
-      <a href="#home">HOME</a>
-      <a href="#beats">BEATS</a>
-      <a href="#licenses">LICENSES</a>
-      <a href="#contact">CONTACT</a>
-    </nav>
-  </div>
+  <a href="#" class="logo">ICONN<span>®</span></a>
+  <nav>
+    <a href="#">HOME</a>
+    <a href="#beats">BEATS</a>
+    <a href="#licenses">LICENSES</a>
+    <a href="#contact">CONTACT</a>
+  </nav>
 </header>
 
 <main>
-
-<!-- HERO -->
-
-<section class="container hero" id="home">
-  <div>
-    <div class="eyebrow">Independent Music Producer</div>
-
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">INDEPENDENT MUSIC PRODUCER</div>
     <h1>ICONN<br><span>BEATS.</span></h1>
-
-    <p>
-      Premium instrumentals. Distinct identity.
-      Find the sound for your next project.
-    </p>
-
-    <a class="primary-btn" href="#beats">
-      EXPLORE THE STORE ↗
-    </a>
-  </div>
-
-  <div class="art">
-    <div class="art-letter">I</div>
-    <div class="art-caption">LUXURY · DIGITAL · SOUND</div>
+    <p>Premium instrumentals. Distinct identity. Find the sound for your next project.</p>
+    <a href="#beats" class="primary-btn">EXPLORE THE STORE</a>
   </div>
 </section>
 
-<!-- BEATS -->
-
-<section id="beats">
-  <div class="container">
-
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">The Collection</div>
-        <h2>Latest Beats.</h2>
-      </div>
-
-      <p>10 original instrumentals by ICONN</p>
+<section class="section" id="beats">
+  <div class="section-heading">
+    <div>
+      <div class="section-label">THE COLLECTION</div>
+      <h2>Latest Beats.</h2>
     </div>
-
-    <div class="beat-grid" id="beatGrid"></div>
-
+    <p>SELECT A BEAT AND PRESS PLAY.</p>
   </div>
+  <div class="beats-grid" id="beatsGrid"></div>
 </section>
 
-<!-- LICENSES -->
-
-<section class="licenses" id="licenses">
-  <div class="container">
-
-    <div class="section-head">
-      <div>
-        <div class="eyebrow">Choose Your Rights</div>
-        <h2>Licenses.</h2>
-      </div>
+<section class="section licenses" id="licenses">
+  <div class="section-heading">
+    <div>
+      <div class="section-label">CHOOSE YOUR RIGHTS</div>
+      <h2>Licenses.</h2>
     </div>
-
-    <div class="license-grid">
-
-      <div class="license">
-        <h3>BASIC LEASE</h3>
-        <div class="price">€19.99</div>
-
-        <ul>
-          <li>MP3 file</li>
-          <li>Non-exclusive license</li>
-          <li>Limited usage rights</li>
-          <li>Producer credit required</li>
-        </ul>
-
-        <a href="mailto:YOUR-EMAIL@example.com?subject=ICONN%20Basic%20Lease">
-          REQUEST LICENSE
-        </a>
-      </div>
-
-      <div class="license featured">
-        <h3>PREMIUM LEASE</h3>
-        <div class="price">€39.99</div>
-
-        <ul>
-          <li>MP3 + WAV files</li>
-          <li>Non-exclusive license</li>
-          <li>Expanded usage rights</li>
-          <li>Producer credit required</li>
-        </ul>
-
-        <a href="mailto:YOUR-EMAIL@example.com?subject=ICONN%20Premium%20Lease">
-          REQUEST LICENSE
-        </a>
-      </div>
-
-      <div class="license">
-        <h3>UNLIMITED LEASE</h3>
-        <div class="price">€79.99</div>
-
-        <ul>
-          <li>MP3 + WAV + Stems</li>
-          <li>Non-exclusive license</li>
-          <li>Extended usage rights</li>
-          <li>Producer credit required</li>
-        </ul>
-
-        <a href="mailto:pprodbyicon@gmail.com?subject=ICONN%20Unlimited%20Lease">
-          REQUEST LICENSE
-        </a>
-      </div>
-
-    </div>
-
-    <p class="note">
-      All leases are non-exclusive. Exact usage limits, distribution rights,
-      royalties and other terms must be confirmed in the written license agreement.
-      Exclusive rights are available upon request.
-    </p>
-
+    <p>FIND THE RIGHT LICENSE FOR YOUR PROJECT.</p>
   </div>
+
+  <div class="license-grid">
+    <article class="license-card">
+      <h3>BASIC LEASE</h3>
+      <div class="license-price">€19.99</div>
+      <ul>
+        <li>MP3 file</li>
+        <li>Non-exclusive license</li>
+        <li>Limited usage</li>
+        <li>Digital delivery</li>
+      </ul>
+      <a class="license-btn" href="#contact">REQUEST LICENSE</a>
+    </article>
+
+    <article class="license-card featured">
+      <div class="popular">MOST POPULAR</div>
+      <h3>PREMIUM LEASE</h3>
+      <div class="license-price">€39.99</div>
+      <ul>
+        <li>MP3 + WAV files</li>
+        <li>Non-exclusive license</li>
+        <li>Expanded usage</li>
+        <li>Digital delivery</li>
+      </ul>
+      <a class="license-btn" href="#contact">REQUEST LICENSE</a>
+    </article>
+
+    <article class="license-card">
+      <h3>UNLIMITED LEASE</h3>
+      <div class="license-price">€79.99</div>
+      <ul>
+        <li>MP3 + WAV + stems</li>
+        <li>Non-exclusive license</li>
+        <li>Extended usage</li>
+        <li>Digital delivery</li>
+      </ul>
+      <a class="license-btn" href="#contact">REQUEST LICENSE</a>
+    </article>
+  </div>
+
+  <p class="license-note">
+    All leases are non-exclusive. Exclusive rights are available upon request and require a separate written agreement defining the terms and rights of use. Usage conditions are subject to the individual license agreement.
+  </p>
 </section>
 
-<!-- CONTACT -->
+<section class="section contact" id="contact">
+  <div class="section-label">LET'S CONNECT</div>
+  <h2>Get In Touch.</h2>
+  <p>For licenses, collaborations and business inquiries.</p>
 
-<section class="contact" id="contact">
-  <div class="container">
-
-    <div class="eyebrow">Let's Work Together</div>
-
-    <h2>Make Something Different.</h2>
-
-    <p>
-      For licenses, exclusive rights and collaborations.
-    </p>
-
-    <a class="email" href="mailto:YOUR-EMAIL@example.com">
-      YOUR-EMAIL@example.com
+  <div class="contact-links">
+    <a class="contact-link" href="mailto:pprodbyicon@gmail.com">
+      <span aria-hidden="true">✉</span>
+      <span>pprodbyicon@gmail.com</span>
     </a>
 
+    <a class="contact-link"
+       href="https://www.instagram.com/pprodbyiconn/"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Visit ICONN on Instagram (opens in a new tab)">
+
+      <svg class="instagram-icon" viewBox="0 0 24 24"
+           fill="none" xmlns="http://www.w3.org/2000/svg"
+           aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5"
+              stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="12" cy="12" r="4"
+                stroke="currentColor" stroke-width="1.8"/>
+        <circle cx="17.6" cy="6.7" r="1.1"
+                fill="currentColor"/>
+      </svg>
+
+      <span>@pprodbyiconn</span>
+    </a>
   </div>
 </section>
-
 </main>
 
-<!-- FOOTER -->
-
 <footer>
-  <div class="container footer-inner">
-    <span>© 2026 ICONN BEATS</span>
-    <span>INDEPENDENT SOUND. DISTINCT IDENTITY.</span>
-  </div>
+  <div class="footer-logo">ICONN® BEATS</div>
+  <div>© <span id="year"></span> ICONN. ALL RIGHTS RESERVED.</div>
 </footer>
 
-<!-- AUDIO PLAYER -->
-
 <div class="player">
+  <div class="player-track">
+    <strong id="playerTitle">SELECT A BEAT</strong>
+    <span id="playerSubtitle">ICONN BEATS</span>
+  </div>
 
   <div class="player-controls">
-    <button id="prevBeat" aria-label="Previous beat" title="Previous beat">⏮</button>
-    <button id="mainPlay" aria-label="Play or pause" title="Play or pause">▶</button>
-    <button id="nextBeat" aria-label="Next beat" title="Next beat">⏭</button>
+    <button id="prevBtn" aria-label="Previous beat">|◀</button>
+    <button class="main-play" id="playBtn" aria-label="Play">▶</button>
+    <button id="nextBtn" aria-label="Next beat">▶|</button>
   </div>
 
-  <div class="player-info">
-    <strong id="nowPlaying">Select a beat</strong>
-    <span id="nowMeta">ICONN BEATS</span>
+  <div class="timeline">
+    <span id="currentTime">0:00</span>
+    <input id="seekBar" type="range" min="0" max="100" value="0">
+    <span id="duration">0:00</span>
   </div>
-
-  <div class="player-timeline">
-    <span class="player-time" id="currentTime">0:00</span>
-
-    <input
-      type="range"
-      id="seekSlider"
-      min="0"
-      max="100"
-      value="0"
-      step="0.1"
-      aria-label="Seek through beat"
-    >
-
-    <span class="player-time" id="totalTime">0:00</span>
-  </div>
-
-  <span class="player-status">ICONN PLAYER</span>
-
-  <audio id="audioPlayer" preload="metadata"></audio>
-
 </div>
 
-<script>
-/* BEAT DATABASE */
+<audio id="audio"></audio>
 
+<script>
 const beats = [
-  { title:"Residue", bpm:86, key:"D#m", file:"Residue.mp3" },
-  { title:"Experience", bpm:154, key:"C#m", file:"Experience.mp3" },
-  { title:"Juggernaut", bpm:165, key:"Dm", file:"Juggernaut.mp3" },
-  { title:"Swarm", bpm:158, key:"C#m", file:"Swarm.mp3" },
-  { title:"Night Out", bpm:106, key:"Dm", file:"Night Out.mp3" },
-  { title:"Distance", bpm:132, key:"Dm", file:"Distance.mp3" },
-  { title:"Horse", bpm:124, key:"C#m", file:"Horse.mp3" },
-  { title:"Out", bpm:151, key:"Dm", file:"Out.mp3" },
-  { title:"War", bpm:90, key:"Bm", file:"War.mp3" },
-  { title:"Voices", bpm:158, key:"C#m", file:"Voices.mp3" }
+  { title: "Distance", file: "Distance.mp3", bpm: 132, key: "Dm" },
+  { title: "Experience", file: "Experience.mp3", bpm: 154, key: "C#m" },
+  { title: "Horse", file: "Horse.mp3", bpm: 124, key: "C#m" },
+  { title: "Juggernaut", file: "Juggernaut.mp3", bpm: 165, key: "Dm" },
+  { title: "Night Out", file: "Night Out.mp3", bpm: 106, key: "Dm" },
+  { title: "Out", file: "Out.mp3", bpm: 151, key: "Dm" },
+  { title: "Residue", file: "Residue.mp3", bpm: 86, key: "D#m" },
+  { title: "Swarm", file: "Swarm.mp3", bpm: 158, key: "C#m" },
+  { title: "Voices", file: "Voices.mp3", bpm: 158, key: "C#m" },
+  { title: "War", file: "War.mp3", bpm: 90, key: "Bm" }
 ];
 
-/* ELEMENTS */
-
-const grid = document.getElementById("beatGrid");
-const audio = document.getElementById("audioPlayer");
-
-const mainPlay = document.getElementById("mainPlay");
-const prevBeat = document.getElementById("prevBeat");
-const nextBeat = document.getElementById("nextBeat");
-
-const nowPlaying = document.getElementById("nowPlaying");
-const nowMeta = document.getElementById("nowMeta");
-
-const currentTime = document.getElementById("currentTime");
-const totalTime = document.getElementById("totalTime");
-const seekSlider = document.getElementById("seekSlider");
+const audio = document.getElementById("audio");
+const grid = document.getElementById("beatsGrid");
+const playBtn = document.getElementById("playBtn");
+const seekBar = document.getElementById("seekBar");
+const currentTimeEl = document.getElementById("currentTime");
+const durationEl = document.getElementById("duration");
+const playerTitle = document.getElementById("playerTitle");
+const playerSubtitle = document.getElementById("playerSubtitle");
 
 let currentIndex = -1;
 let isSeeking = false;
 
-/* TIME FORMAT */
-
 function formatTime(seconds) {
   if (!Number.isFinite(seconds)) return "0:00";
-
-  const minutes = Math.floor(seconds / 60);
-  const remaining = Math.floor(seconds % 60);
-
-  return minutes + ":" + String(remaining).padStart(2, "0");
+  const mins = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60);
+  return mins + ":" + String(secs).padStart(2, "0");
 }
 
-/* PLAY ICON */
+function renderBeats() {
+  grid.innerHTML = "";
 
-function updatePlayIcon() {
-  mainPlay.textContent = audio.paused ? "▶" : "Ⅱ";
+  beats.forEach((beat, index) => {
+    const card = document.createElement("article");
+    card.className = "beat-card";
+    card.dataset.index = index;
 
-  const buttons = grid.querySelectorAll(".play");
+    const button = document.createElement("button");
+    button.className = "beat-play";
+    button.type = "button";
+    button.setAttribute("aria-label", "Play " + beat.title);
+    button.textContent = "▶";
 
-  buttons.forEach((button, index) => {
-    button.textContent =
-      index === currentIndex && !audio.paused ? "Ⅱ" : "▶";
+    button.addEventListener("click", () => {
+      if (currentIndex === index) {
+        togglePlayback();
+      } else {
+        loadBeat(index, true);
+      }
+    });
+
+    const info = document.createElement("div");
+    info.className = "beat-info";
+
+    const title = document.createElement("h3");
+    title.textContent = beat.title;
+
+    const meta = document.createElement("div");
+    meta.className = "beat-meta";
+    meta.textContent = beat.bpm + " BPM  •  " + beat.key;
+
+    info.appendChild(title);
+    info.appendChild(meta);
+
+    const price = document.createElement("div");
+    price.className = "beat-price";
+    price.textContent = "STARTING AT €19.99";
+
+    card.appendChild(button);
+    card.appendChild(info);
+    card.appendChild(price);
+    grid.appendChild(card);
+  });
+
+  updateSelected();
+}
+
+function updateSelected() {
+  document.querySelectorAll(".beat-card").forEach((card, index) => {
+    const selected = index === currentIndex;
+    card.classList.toggle("selected", selected);
+
+    const button = card.querySelector(".beat-play");
+    if (button) {
+      button.textContent = selected && !audio.paused ? "Ⅱ" : "▶";
+      button.setAttribute(
+        "aria-label",
+        (selected && !audio.paused ? "Pause " : "Play ") + beats[index].title
+      );
+    }
   });
 }
 
-/* SELECTED CARD */
-
-function updateSelectedBeat() {
-  const cards = grid.querySelectorAll(".beat");
-
-  cards.forEach((card, index) => {
-    card.classList.toggle("active", index === currentIndex);
-  });
-
-  updatePlayIcon();
-}
-
-/* TIMELINE */
-
-function updateTimeline() {
-  if (!isSeeking) {
-    currentTime.textContent = formatTime(audio.currentTime);
-
-    seekSlider.value = audio.duration
-      ? (audio.currentTime / audio.duration) * 100
-      : 0;
-  }
-
-  totalTime.textContent = formatTime(audio.duration);
-}
-
-/* SELECT AND LOAD BEAT */
-
-function selectBeat(index, autoplay = true) {
+function loadBeat(index, autoplay) {
   if (index < 0 || index >= beats.length) return;
 
+  currentIndex = index;
   const beat = beats[index];
 
-  currentIndex = index;
-
-  audio.pause();
   audio.src = "audio/" + encodeURIComponent(beat.file);
   audio.load();
 
-  nowPlaying.textContent = beat.title;
-  nowMeta.textContent = beat.bpm + " BPM · " + beat.key;
+  playerTitle.textContent = beat.title;
+  playerSubtitle.textContent = beat.bpm + " BPM  •  " + beat.key;
 
-  currentTime.textContent = "0:00";
-  totalTime.textContent = "0:00";
-  seekSlider.value = 0;
+  seekBar.value = 0;
+  currentTimeEl.textContent = "0:00";
+  durationEl.textContent = "0:00";
 
-  updateSelectedBeat();
+  updateSelected();
 
   if (autoplay) {
-    audio.play().catch(() => {
-      nowMeta.textContent = "Unable to play this audio";
-      updatePlayIcon();
+    audio.play().then(() => {
+      playBtn.textContent = "Ⅱ";
+      updateSelected();
+    }).catch(() => {
+      playBtn.textContent = "▶";
+      updateSelected();
     });
+  } else {
+    playBtn.textContent = "▶";
   }
 }
 
-/* PLAY / PAUSE */
-
 function togglePlayback() {
   if (currentIndex === -1) {
-    selectBeat(0, true);
+    loadBeat(0, true);
     return;
   }
 
   if (audio.paused) {
-    audio.play().catch(() => {
-      nowMeta.textContent = "Unable to play this audio";
-    });
+    audio.play().then(() => {
+      playBtn.textContent = "Ⅱ";
+      updateSelected();
+    }).catch(() => {});
   } else {
     audio.pause();
+    playBtn.textContent = "▶";
+    updateSelected();
   }
 }
 
-/* PREVIOUS */
-
-function playPrevious() {
-  if (currentIndex === -1) {
-    selectBeat(0, true);
-    return;
-  }
-
-  const previous =
-    (currentIndex - 1 + beats.length) % beats.length;
-
-  selectBeat(previous, true);
+function nextBeat() {
+  const next = currentIndex < 0 ? 0 : (currentIndex + 1) % beats.length;
+  loadBeat(next, true);
 }
 
-/* NEXT */
-
-function playNext() {
-  if (currentIndex === -1) {
-    selectBeat(0, true);
-    return;
-  }
-
-  const next = (currentIndex + 1) % beats.length;
-
-  selectBeat(next, true);
+function previousBeat() {
+  const previous = currentIndex < 0
+    ? 0
+    : (currentIndex - 1 + beats.length) % beats.length;
+  loadBeat(previous, true);
 }
 
-/* BUILD BEAT CARDS */
-
-beats.forEach((beat, index) => {
-
-  const card = document.createElement("article");
-  card.className = "beat";
-
-  const play = document.createElement("button");
-  play.className = "play";
-  play.textContent = "▶";
-  play.setAttribute("aria-label", "Play " + beat.title);
-
-  play.addEventListener("click", () => {
-    if (currentIndex === index) {
-      togglePlayback();
-    } else {
-      selectBeat(index, true);
-    }
-  });
-
-  const info = document.createElement("div");
-  info.className = "beat-info";
-
-  const title = document.createElement("h3");
-  title.textContent = beat.title;
-
-  const meta = document.createElement("div");
-  meta.className = "beat-meta";
-  meta.textContent = beat.bpm + " BPM · " + beat.key;
-
-  info.append(title, meta);
-
-  const price = document.createElement("div");
-  price.className = "beat-price";
-
-  const label = document.createElement("small");
-  label.textContent = "STARTING AT";
-
-  const amount = document.createElement("strong");
-  amount.textContent = "€19.99";
-
-  price.append(label, amount);
-
-  card.append(play, info, price);
-
-  grid.appendChild(card);
-});
-
-/* PLAYER BUTTONS */
-
-mainPlay.addEventListener("click", togglePlayback);
-prevBeat.addEventListener("click", playPrevious);
-nextBeat.addEventListener("click", playNext);
-
-/* AUDIO EVENTS */
-
-audio.addEventListener("play", updatePlayIcon);
-audio.addEventListener("pause", updatePlayIcon);
+playBtn.addEventListener("click", togglePlayback);
+document.getElementById("nextBtn").addEventListener("click", nextBeat);
+document.getElementById("prevBtn").addEventListener("click", previousBeat);
 
 audio.addEventListener("loadedmetadata", () => {
-  updateTimeline();
+  durationEl.textContent = formatTime(audio.duration);
 });
 
 audio.addEventListener("timeupdate", () => {
-  if (!isSeeking) updateTimeline();
+  if (!isSeeking && Number.isFinite(audio.duration) && audio.duration > 0) {
+    seekBar.value = (audio.currentTime / audio.duration) * 100;
+  }
+  currentTimeEl.textContent = formatTime(audio.currentTime);
 });
 
-audio.addEventListener("durationchange", updateTimeline);
-
-audio.addEventListener("ended", () => {
-  updatePlayIcon();
-  currentTime.textContent = formatTime(audio.duration);
-  seekSlider.value = 100;
-});
-
-/* SEEK SLIDER */
-
-seekSlider.addEventListener("input", () => {
+seekBar.addEventListener("input", () => {
   isSeeking = true;
-
-  if (Number.isFinite(audio.duration)) {
-    const previewTime =
-      (seekSlider.value / 100) * audio.duration;
-
-    currentTime.textContent = formatTime(previewTime);
+  if (Number.isFinite(audio.duration) && audio.duration > 0) {
+    currentTimeEl.textContent = formatTime(
+      (Number(seekBar.value) / 100) * audio.duration
+    );
   }
 });
 
-seekSlider.addEventListener("change", () => {
-  if (Number.isFinite(audio.duration)) {
-    audio.currentTime =
-      (seekSlider.value / 100) * audio.duration;
+seekBar.addEventListener("change", () => {
+  if (Number.isFinite(audio.duration) && audio.duration > 0) {
+    audio.currentTime = (Number(seekBar.value) / 100) * audio.duration;
   }
-
   isSeeking = false;
-  updateTimeline();
 });
 
+audio.addEventListener("play", () => {
+  playBtn.textContent = "Ⅱ";
+  updateSelected();
+});
+
+audio.addEventListener("pause", () => {
+  playBtn.textContent = "▶";
+  updateSelected();
+});
+
+audio.addEventListener("ended", nextBeat);
+
+audio.addEventListener("error", () => {
+  if (currentIndex !== -1) {
+    console.warn("Could not load audio file:", beats[currentIndex].file);
+  }
+});
+
+document.getElementById("year").textContent = new Date().getFullYear();
+
+renderBeats();
 </script>
 
 </body>
