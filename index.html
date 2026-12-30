@@ -9,11 +9,11 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap');
 
 :root {
-  --bg: #09070d;
-  --panel: #12101a;
-  --purple: #a855f7;
-  --purple2: #7026b9;
-  --gold: #d7b879;
+  --bg: #08060d;
+  --panel: rgba(20,14,30,.78);
+  --purple: #a66cff;
+  --purple2: #54228d;
+  --gold: #d9b66f;
   --white: #f7f4fb;
   --muted: #9c95a8;
   --border: rgba(255,255,255,.09);
@@ -23,11 +23,21 @@
 html { scroll-behavior: smooth; }
 
 body {
-  background: var(--bg);
+  background:
+    radial-gradient(ellipse at 82% 12%, rgba(108,55,171,.13), transparent 34%),
+    radial-gradient(ellipse at 10% 58%, rgba(92,43,142,.10), transparent 32%),
+    #08060d;
   color: var(--white);
   font-family: 'DM Sans', sans-serif;
   overflow-x: hidden;
+  position: relative;
 }
+body::before {
+  content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+  opacity: .16;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+}
+header, main, footer, .player { position: relative; z-index: 1; }
 
 a { color: inherit; text-decoration: none; }
 button { font: inherit; border: none; background: none; cursor: pointer; }
@@ -39,8 +49,8 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid var(--border);
-  background: rgba(9,7,13,.85);
+  border-bottom: 1px solid rgba(217,182,111,.15);
+  background: rgba(8,6,13,.72);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -66,28 +76,24 @@ nav a:hover { color: var(--gold); }
 
 /* HERO - ESTETICA CINEMATOGRAFICA */
 .hero {
-  min-height: 100vh;
-  padding: 120px 8% 80px;
-  display: flex;
-  align-items: center;
-  position: relative;
-  overflow: hidden;
-  background: 
-    radial-gradient(ellipse at 70% 40%, rgba(112, 38, 185, 0.25), transparent 50%),
-    radial-gradient(ellipse at 20% 80%, rgba(168, 85, 247, 0.12), transparent 40%),
-    linear-gradient(160deg, #09070d 0%, #110c1a 50%, #0a0810 100%);
+  min-height: min(850px, calc(100vh - 78px));
+  padding: 120px 8% 100px;
+  display: flex; align-items: center; position: relative; overflow: hidden;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 75% 48%, rgba(104,48,165,.25), transparent 48%),
+              radial-gradient(ellipse at 10% 90%, rgba(160,105,255,.13), transparent 38%),
+              linear-gradient(120deg, #09070e 0%, #100a19 52%, #08060d 100%);
 }
-
+.hero::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(90deg, rgba(8,6,13,.96) 0%, rgba(8,6,13,.76) 34%, rgba(8,6,13,.05) 72%, rgba(8,6,13,.2) 100%),
+              linear-gradient(0deg, #08060d 0%, transparent 20%, transparent 82%, rgba(8,6,13,.3) 100%);
+}
 .hero-sculpture {
-  position: absolute;
-  right: 5%;
-  top: 50%;
-  transform: translateY(-50%);
-  width: min(520px, 45vw);
-  height: auto;
-  z-index: 1;
-  filter: drop-shadow(0 0 60px rgba(168, 85, 247, 0.25));
-  opacity: 0.95;
+  position: absolute; right: -2%; top: 50%; transform: translateY(-50%);
+  width: min(1120px, 83vw); height: 100%; max-height: 850px; object-fit: cover;
+  object-position: 64% center; z-index: 1; opacity: .96;
+  filter: saturate(.92) contrast(1.08) drop-shadow(0 0 70px rgba(139,75,220,.2));
 }
 
 .hero-content {
@@ -106,7 +112,7 @@ nav a:hover { color: var(--gold); }
 
 .hero h1 {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(64px, 11vw, 120px);
+  font-size: clamp(68px, 11.5vw, 132px);
   letter-spacing: -6px;
   line-height: 0.9;
   font-weight: 700;
@@ -129,7 +135,7 @@ nav a:hover { color: var(--gold); }
 .primary-btn {
   display: inline-flex;
   padding: 17px 32px;
-  background: linear-gradient(110deg, #a855f7, #6b21a8);
+  background: linear-gradient(110deg, #a66cff, #59258e 72%, #b18a4b);
   color: white;
   font-size: 11px;
   letter-spacing: 2px;
@@ -143,8 +149,12 @@ nav a:hover { color: var(--gold); }
 
 /* SECTIONS */
 .section {
-  padding: 100px 8%;
-  scroll-margin-top: 80px;
+  padding: 112px 8%; scroll-margin-top: 80px; position: relative;
+}
+.section::before {
+  content: ""; position: absolute; width: 440px; height: 440px; border-radius: 50%;
+  top: 10%; right: -250px; pointer-events: none;
+  background: radial-gradient(circle, rgba(121,66,186,.13), transparent 68%); filter: blur(8px);
 }
 
 .section-heading {
@@ -163,6 +173,7 @@ nav a:hover { color: var(--gold); }
 }
 
 .section-heading h2 {
+  text-shadow: 0 0 34px rgba(166,108,255,.12);
   font-family: 'Space Grotesk', sans-serif;
   font-size: clamp(34px, 5vw, 48px);
   letter-spacing: -1.5px;
@@ -198,7 +209,8 @@ nav a:hover { color: var(--gold); }
 
 .beat-card {
   scroll-snap-align: start;
-  background: linear-gradient(145deg, #1a1524, #100e18);
+  background: linear-gradient(145deg, rgba(34,24,48,.88), rgba(13,10,19,.94));
+  backdrop-filter: blur(14px);
   border: 1px solid var(--border);
   padding: 24px 22px;
   display: flex;
@@ -261,7 +273,7 @@ nav a:hover { color: var(--gold); }
 
 /* LICENSES */
 .licenses {
-  background: #0c0a12;
+  background: linear-gradient(135deg, rgba(22,14,31,.96), rgba(9,7,13,.98));
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
@@ -273,15 +285,16 @@ nav a:hover { color: var(--gold); }
 }
 
 .license-card {
-  background: linear-gradient(160deg, #191421, #0f0c16);
+  background: linear-gradient(155deg, rgba(35,25,48,.9), rgba(13,10,19,.96));
+  backdrop-filter: blur(12px);
   border: 1px solid var(--border);
   padding: 36px 28px;
   position: relative;
 }
 
 .license-card.featured {
-  border-color: rgba(168,85,247,.7);
-  box-shadow: 0 0 40px rgba(168,85,247,.12);
+  border-color: rgba(217,182,111,.62);
+  box-shadow: 0 0 55px rgba(126,69,190,.18), inset 0 0 40px rgba(217,182,111,.035);
 }
 
 .popular {
@@ -387,8 +400,11 @@ nav a:hover { color: var(--gold); }
   transform: translateY(-3px);
 }
 
+.instagram-icon { width: 19px; height: 19px; flex: 0 0 19px; }
+
 /* FOOTER */
 footer {
+  background: linear-gradient(180deg, rgba(9,7,13,0), rgba(23,14,34,.5));
   border-top: 1px solid var(--border);
   padding: 28px 8% 120px;
   display: flex;
@@ -414,7 +430,7 @@ footer {
   bottom: 0;
   left: 0;
   width: 100%;
-  background: rgba(12, 10, 18, 0.97);
+  background: rgba(10, 7, 16, 0.96);
   border-top: 1px solid rgba(168,85,247,.45);
   backdrop-filter: blur(20px);
   display: flex;
@@ -489,11 +505,8 @@ footer {
 
 /* RESPONSIVE */
 @media (max-width: 900px) {
-  .hero-sculpture {
-    opacity: 0.35;
-    right: -10%;
-    width: 60vw;
-  }
+  .hero-sculpture { opacity: .55; right: -24%; width: 115vw; object-position: 62% center; }
+  .hero::after { background: linear-gradient(90deg, rgba(8,6,13,.88), rgba(8,6,13,.32)), linear-gradient(0deg,#08060d 0%,transparent 30%); }
   .license-grid {
     grid-template-columns: 1fr;
   }
@@ -503,10 +516,8 @@ footer {
 }
 
 @media (max-width: 600px) {
-  .hero {
-    min-height: 85vh;
-    padding: 100px 6% 60px;
-  }
+  .hero { min-height: 760px; padding: 100px 6% 70px; }
+  .hero-sculpture { width: 145vw; right: -52%; opacity: .48; object-position: 60% center; }
   .hero h1 {
     letter-spacing: -3px;
   }
@@ -543,7 +554,7 @@ footer {
       METTI QUI LA TUA SCULTURA PRINCIPALE 
       Esempio: <img src="images/image.jpg" class="hero-sculpture" alt="ICONN Sculpture">
     -->
-    <img src="images/sculpture-main.jpg" class="hero-sculpture" alt="ICONN Sculpture" onerror="this.style.display='none'">
+    <img src="images/iconn-sculpture.png" class="hero-sculpture" alt="Scultura classica nera con dettagli oro e luce viola, identità visiva ICONN">
 
     <div class="hero-content">
       <div class="eyebrow">INDEPENDENT MUSIC PRODUCER</div>
@@ -630,7 +641,8 @@ footer {
         <span>✉</span>
         <span>pprodbyicon@gmail.com</span>
       </a>
-      <a class="contact-link" href="https://www.instagram.com/pprodbyiconn/" target="_blank" rel="noopener">
+      <a class="contact-link" href="https://www.instagram.com/pprodbyiconn/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @pprodbyiconn">
+        <svg class="instagram-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.7" cy="6.5" r=".8" fill="currentColor" stroke="none"/></svg>
         <span>@pprodbyiconn</span>
       </a>
     </div>
