@@ -22,7 +22,11 @@
   --border:rgba(255,255,255,.09);
 }
 
-* { box-sizing:border-box; margin:0; padding:0; }
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
 
 html { scroll-behavior:smooth; }
 
@@ -31,14 +35,20 @@ body {
   color:var(--white);
   font-family:'DM Sans',sans-serif;
   line-height:1.6;
+  padding-bottom:105px;
 }
 
-a { color:inherit; text-decoration:none; }
+a {
+  color:inherit;
+  text-decoration:none;
+}
 
 .container {
   width:min(1120px,90%);
   margin:auto;
 }
+
+/* HEADER */
 
 header {
   position:sticky;
@@ -64,9 +74,14 @@ header {
   letter-spacing:4px;
 }
 
-.logo span { color:var(--purple-light); }
+.logo span {
+  color:var(--purple-light);
+}
 
-nav { display:flex; gap:30px; }
+nav {
+  display:flex;
+  gap:30px;
+}
 
 nav a {
   font-size:12px;
@@ -75,7 +90,11 @@ nav a {
   transition:.2s;
 }
 
-nav a:hover { color:var(--purple-light); }
+nav a:hover {
+  color:var(--purple-light);
+}
+
+/* HERO */
 
 .hero {
   min-height:570px;
@@ -102,7 +121,9 @@ nav a:hover { color:var(--purple-light); }
   margin:24px 0;
 }
 
-.hero h1 span { color:var(--purple-light); }
+.hero h1 span {
+  color:var(--purple-light);
+}
 
 .hero p {
   color:var(--muted);
@@ -128,6 +149,8 @@ nav a:hover { color:var(--purple-light); }
   background:#9333ea;
   transform:translateY(-2px);
 }
+
+/* ARTWORK */
 
 .art {
   min-height:390px;
@@ -160,7 +183,11 @@ nav a:hover { color:var(--purple-light); }
   letter-spacing:4px;
 }
 
-section { padding:75px 0; }
+/* SECTIONS */
+
+section {
+  padding:75px 0;
+}
 
 .section-head {
   display:flex;
@@ -181,6 +208,8 @@ section { padding:75px 0; }
   font-size:13px;
 }
 
+/* BEAT COLLECTION */
+
 .beat-grid {
   display:grid;
   grid-template-columns:repeat(2,1fr);
@@ -195,12 +224,29 @@ section { padding:75px 0; }
   display:flex;
   align-items:center;
   gap:16px;
-  transition:.2s;
+  transition:
+    transform .22s ease,
+    border-color .22s ease,
+    box-shadow .22s ease,
+    background .22s ease;
 }
 
 .beat:hover {
   border-color:rgba(168,85,247,.5);
   transform:translateY(-2px);
+}
+
+.beat.active {
+  border-color:var(--purple-light);
+  background:linear-gradient(
+    110deg,
+    rgba(168,85,247,.19),
+    rgba(192,132,252,.07)
+  );
+  box-shadow:
+    0 0 0 1px rgba(192,132,252,.35),
+    0 0 22px rgba(168,85,247,.18);
+  transform:scale(1.015);
 }
 
 .play {
@@ -213,11 +259,20 @@ section { padding:75px 0; }
   border-radius:50%;
   cursor:pointer;
   font-size:15px;
+  transition:.2s;
 }
 
-.play:hover { background:var(--purple); color:white; }
+.play:hover,
+.beat.active .play {
+  background:var(--purple);
+  color:white;
+  border-color:var(--purple-light);
+}
 
-.beat-info { flex:1; min-width:0; }
+.beat-info {
+  flex:1;
+  min-width:0;
+}
 
 .beat-info h3 {
   font-family:'Space Grotesk',sans-serif;
@@ -248,6 +303,8 @@ section { padding:75px 0; }
   color:var(--gold);
   font-size:16px;
 }
+
+/* LICENSES */
 
 .licenses {
   background:linear-gradient(180deg,#0d0b10,#100d14);
@@ -320,6 +377,8 @@ section { padding:75px 0; }
   line-height:1.8;
 }
 
+/* CONTACT */
+
 .contact {
   text-align:center;
   padding:95px 0;
@@ -331,13 +390,17 @@ section { padding:75px 0; }
   margin:15px 0;
 }
 
-.contact p { color:var(--muted); }
+.contact p {
+  color:var(--muted);
+}
 
 .contact a.email {
   display:inline-block;
   color:var(--purple-light);
   margin-top:20px;
 }
+
+/* FOOTER */
 
 footer {
   border-top:1px solid var(--border);
@@ -353,6 +416,8 @@ footer {
   gap:20px;
 }
 
+/* FIXED AUDIO PLAYER */
+
 .player {
   position:fixed;
   bottom:0;
@@ -360,29 +425,60 @@ footer {
   width:100%;
   z-index:20;
   background:rgba(15,13,19,.97);
-  border-top:1px solid rgba(168,85,247,.35);
-  padding:12px 5%;
-  display:flex;
+  border-top:1px solid rgba(168,85,247,.4);
+  padding:13px 5%;
+  display:grid;
+  grid-template-columns:auto auto minmax(100px,1fr) auto;
   align-items:center;
-  gap:15px;
+  gap:17px;
   backdrop-filter:blur(15px);
 }
 
-.player button {
-  background:var(--purple);
-  border:0;
-  color:white;
-  width:38px;
-  height:38px;
-  border-radius:50%;
-  cursor:pointer;
+.player-controls {
+  display:flex;
+  align-items:center;
+  gap:13px;
 }
 
-.player-info { flex:1; min-width:0; }
+.player-controls button {
+  background:transparent;
+  border:0;
+  color:#e8d9fa;
+  cursor:pointer;
+  font-size:19px;
+  width:30px;
+  height:38px;
+  transition:.2s;
+}
+
+.player-controls button:hover {
+  color:var(--purple-light);
+}
+
+#mainPlay {
+  background:var(--purple);
+  color:white;
+  width:42px;
+  height:42px;
+  border-radius:50%;
+  font-size:17px;
+}
+
+#mainPlay:hover {
+  background:#9333ea;
+}
+
+.player-info {
+  min-width:105px;
+  overflow:hidden;
+}
 
 .player-info strong {
   display:block;
   font-size:12px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
 }
 
 .player-info span {
@@ -390,29 +486,91 @@ footer {
   font-size:10px;
 }
 
-.player audio { display:none; }
+.player-timeline {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  min-width:0;
+}
+
+.player-time {
+  color:var(--muted);
+  font-size:10px;
+  min-width:35px;
+  font-variant-numeric:tabular-nums;
+}
+
+#seekSlider {
+  flex:1;
+  width:100%;
+  accent-color:var(--purple-light);
+  cursor:pointer;
+  height:5px;
+  min-width:50px;
+}
 
 .player-status {
   color:var(--gold);
   font-size:10px;
   letter-spacing:1px;
+  white-space:nowrap;
 }
 
-body { padding-bottom:70px; }
+.player audio {
+  display:none;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+  .player {
+    grid-template-columns:auto minmax(0,1fr);
+    gap:8px 12px;
+    padding:10px 4%;
+  }
+
+  .player-controls {
+    grid-row:1;
+    grid-column:1;
+    gap:7px;
+  }
+
+  .player-info {
+    grid-row:1;
+    grid-column:2;
+  }
+
+  .player-timeline {
+    grid-row:2;
+    grid-column:1 / -1;
+  }
+
+  .player-status {
+    display:none;
+  }
+
+  body {
+    padding-bottom:105px;
+  }
+}
 
 @media(max-width:750px) {
   nav { gap:13px; }
   nav a { font-size:10px; }
   .logo { font-size:23px; }
+
   .hero {
     grid-template-columns:1fr;
     padding:65px 0;
     gap:35px;
   }
+
   .art { min-height:270px; }
   .art-letter { font-size:170px; }
+
   .beat-grid { grid-template-columns:1fr; }
   .license-grid { grid-template-columns:1fr; }
+
   .section-head h2 { font-size:30px; }
 }
 
@@ -420,10 +578,14 @@ body { padding-bottom:70px; }
   nav { gap:9px; }
   nav a { font-size:9px; }
   .logo { letter-spacing:2px; }
-  .beat { padding:13px; gap:10px; }
+
+  .beat {
+    padding:13px;
+    gap:10px;
+  }
+
   .beat-info h3 { font-size:14px; }
   .beat-price strong { font-size:14px; }
-  .player-status { display:none; }
 }
 </style>
 </head>
@@ -432,7 +594,8 @@ body { padding-bottom:70px; }
 
 <header>
   <div class="container nav">
-    <a href="#" class="logo">ICONN<span>®</span></a>
+    <a href="#home" class="logo">ICONN<span>®</span></a>
+
     <nav>
       <a href="#home">HOME</a>
       <a href="#beats">BEATS</a>
@@ -444,12 +607,22 @@ body { padding-bottom:70px; }
 
 <main>
 
+<!-- HERO -->
+
 <section class="container hero" id="home">
   <div>
     <div class="eyebrow">Independent Music Producer</div>
+
     <h1>ICONN<br><span>BEATS.</span></h1>
-    <p>Premium instrumentals. Distinct identity. Find the sound for your next project.</p>
-    <a class="primary-btn" href="#beats">EXPLORE THE STORE ↗</a>
+
+    <p>
+      Premium instrumentals. Distinct identity.
+      Find the sound for your next project.
+    </p>
+
+    <a class="primary-btn" href="#beats">
+      EXPLORE THE STORE ↗
+    </a>
   </div>
 
   <div class="art">
@@ -458,22 +631,30 @@ body { padding-bottom:70px; }
   </div>
 </section>
 
+<!-- BEATS -->
+
 <section id="beats">
   <div class="container">
+
     <div class="section-head">
       <div>
         <div class="eyebrow">The Collection</div>
         <h2>Latest Beats.</h2>
       </div>
+
       <p>10 original instrumentals by ICONN</p>
     </div>
 
     <div class="beat-grid" id="beatGrid"></div>
+
   </div>
 </section>
 
+<!-- LICENSES -->
+
 <section class="licenses" id="licenses">
   <div class="container">
+
     <div class="section-head">
       <div>
         <div class="eyebrow">Choose Your Rights</div>
@@ -486,37 +667,49 @@ body { padding-bottom:70px; }
       <div class="license">
         <h3>BASIC LEASE</h3>
         <div class="price">€19.99</div>
+
         <ul>
           <li>MP3 file</li>
           <li>Non-exclusive license</li>
           <li>Limited usage rights</li>
           <li>Producer credit required</li>
         </ul>
-        <a href="mailto:YOUR-EMAIL@example.com?subject=ICONN%20Basic%20Lease">REQUEST LICENSE</a>
+
+        <a href="mailto:YOUR-EMAIL@example.com?subject=ICONN%20Basic%20Lease">
+          REQUEST LICENSE
+        </a>
       </div>
 
       <div class="license featured">
         <h3>PREMIUM LEASE</h3>
         <div class="price">€39.99</div>
+
         <ul>
           <li>MP3 + WAV files</li>
           <li>Non-exclusive license</li>
           <li>Expanded usage rights</li>
           <li>Producer credit required</li>
         </ul>
-        <a href="mailto:YOUR-EMAIL@example.com?subject=ICONN%20Premium%20Lease">REQUEST LICENSE</a>
+
+        <a href="mailto:YOUR-EMAIL@example.com?subject=ICONN%20Premium%20Lease">
+          REQUEST LICENSE
+        </a>
       </div>
 
       <div class="license">
         <h3>UNLIMITED LEASE</h3>
         <div class="price">€79.99</div>
+
         <ul>
           <li>MP3 + WAV + Stems</li>
           <li>Non-exclusive license</li>
           <li>Extended usage rights</li>
           <li>Producer credit required</li>
         </ul>
-        <a href="mailto:YOUR-EMAIL@example.com?subject=ICONN%20Unlimited%20Lease">REQUEST LICENSE</a>
+
+        <a href="mailto:YOUR-EMAIL@example.com?subject=ICONN%20Unlimited%20Lease">
+          REQUEST LICENSE
+        </a>
       </div>
 
     </div>
@@ -526,19 +719,33 @@ body { padding-bottom:70px; }
       royalties and other terms must be confirmed in the written license agreement.
       Exclusive rights are available upon request.
     </p>
+
   </div>
 </section>
 
+<!-- CONTACT -->
+
 <section class="contact" id="contact">
   <div class="container">
+
     <div class="eyebrow">Let's Work Together</div>
+
     <h2>Make Something Different.</h2>
-    <p>For licenses, exclusive rights and collaborations.</p>
-    <a class="email" href="mailto:YOUR-EMAIL@example.com">YOUR-EMAIL@example.com</a>
+
+    <p>
+      For licenses, exclusive rights and collaborations.
+    </p>
+
+    <a class="email" href="mailto:YOUR-EMAIL@example.com">
+      YOUR-EMAIL@example.com
+    </a>
+
   </div>
 </section>
 
 </main>
+
+<!-- FOOTER -->
 
 <footer>
   <div class="container footer-inner">
@@ -547,17 +754,46 @@ body { padding-bottom:70px; }
   </div>
 </footer>
 
+<!-- AUDIO PLAYER -->
+
 <div class="player">
-  <button id="mainPlay" aria-label="Play or pause">▶</button>
+
+  <div class="player-controls">
+    <button id="prevBeat" aria-label="Previous beat" title="Previous beat">⏮</button>
+    <button id="mainPlay" aria-label="Play or pause" title="Play or pause">▶</button>
+    <button id="nextBeat" aria-label="Next beat" title="Next beat">⏭</button>
+  </div>
+
   <div class="player-info">
     <strong id="nowPlaying">Select a beat</strong>
     <span id="nowMeta">ICONN BEATS</span>
   </div>
+
+  <div class="player-timeline">
+    <span class="player-time" id="currentTime">0:00</span>
+
+    <input
+      type="range"
+      id="seekSlider"
+      min="0"
+      max="100"
+      value="0"
+      step="0.1"
+      aria-label="Seek through beat"
+    >
+
+    <span class="player-time" id="totalTime">0:00</span>
+  </div>
+
   <span class="player-status">ICONN PLAYER</span>
-  <audio id="audioPlayer" preload="none"></audio>
+
+  <audio id="audioPlayer" preload="metadata"></audio>
+
 </div>
 
 <script>
+/* BEAT DATABASE */
+
 const beats = [
   { title:"Residue", bpm:86, key:"D#m", file:"Residue.mp3" },
   { title:"Experience", bpm:154, key:"C#m", file:"Experience.mp3" },
@@ -571,15 +807,153 @@ const beats = [
   { title:"Voices", bpm:158, key:"C#m", file:"Voices.mp3" }
 ];
 
+/* ELEMENTS */
+
 const grid = document.getElementById("beatGrid");
 const audio = document.getElementById("audioPlayer");
+
 const mainPlay = document.getElementById("mainPlay");
+const prevBeat = document.getElementById("prevBeat");
+const nextBeat = document.getElementById("nextBeat");
+
 const nowPlaying = document.getElementById("nowPlaying");
 const nowMeta = document.getElementById("nowMeta");
 
+const currentTime = document.getElementById("currentTime");
+const totalTime = document.getElementById("totalTime");
+const seekSlider = document.getElementById("seekSlider");
+
 let currentIndex = -1;
+let isSeeking = false;
+
+/* TIME FORMAT */
+
+function formatTime(seconds) {
+  if (!Number.isFinite(seconds)) return "0:00";
+
+  const minutes = Math.floor(seconds / 60);
+  const remaining = Math.floor(seconds % 60);
+
+  return minutes + ":" + String(remaining).padStart(2, "0");
+}
+
+/* PLAY ICON */
+
+function updatePlayIcon() {
+  mainPlay.textContent = audio.paused ? "▶" : "Ⅱ";
+
+  const buttons = grid.querySelectorAll(".play");
+
+  buttons.forEach((button, index) => {
+    button.textContent =
+      index === currentIndex && !audio.paused ? "Ⅱ" : "▶";
+  });
+}
+
+/* SELECTED CARD */
+
+function updateSelectedBeat() {
+  const cards = grid.querySelectorAll(".beat");
+
+  cards.forEach((card, index) => {
+    card.classList.toggle("active", index === currentIndex);
+  });
+
+  updatePlayIcon();
+}
+
+/* TIMELINE */
+
+function updateTimeline() {
+  if (!isSeeking) {
+    currentTime.textContent = formatTime(audio.currentTime);
+
+    seekSlider.value = audio.duration
+      ? (audio.currentTime / audio.duration) * 100
+      : 0;
+  }
+
+  totalTime.textContent = formatTime(audio.duration);
+}
+
+/* SELECT AND LOAD BEAT */
+
+function selectBeat(index, autoplay = true) {
+  if (index < 0 || index >= beats.length) return;
+
+  const beat = beats[index];
+
+  currentIndex = index;
+
+  audio.pause();
+  audio.src = "audio/" + encodeURIComponent(beat.file);
+  audio.load();
+
+  nowPlaying.textContent = beat.title;
+  nowMeta.textContent = beat.bpm + " BPM · " + beat.key;
+
+  currentTime.textContent = "0:00";
+  totalTime.textContent = "0:00";
+  seekSlider.value = 0;
+
+  updateSelectedBeat();
+
+  if (autoplay) {
+    audio.play().catch(() => {
+      nowMeta.textContent = "Unable to play this audio";
+      updatePlayIcon();
+    });
+  }
+}
+
+/* PLAY / PAUSE */
+
+function togglePlayback() {
+  if (currentIndex === -1) {
+    selectBeat(0, true);
+    return;
+  }
+
+  if (audio.paused) {
+    audio.play().catch(() => {
+      nowMeta.textContent = "Unable to play this audio";
+    });
+  } else {
+    audio.pause();
+  }
+}
+
+/* PREVIOUS */
+
+function playPrevious() {
+  if (currentIndex === -1) {
+    selectBeat(0, true);
+    return;
+  }
+
+  const previous =
+    (currentIndex - 1 + beats.length) % beats.length;
+
+  selectBeat(previous, true);
+}
+
+/* NEXT */
+
+function playNext() {
+  if (currentIndex === -1) {
+    selectBeat(0, true);
+    return;
+  }
+
+  const next = (currentIndex + 1) % beats.length;
+
+  selectBeat(next, true);
+}
+
+/* BUILD BEAT CARDS */
 
 beats.forEach((beat, index) => {
+
   const card = document.createElement("article");
   card.className = "beat";
 
@@ -588,7 +962,13 @@ beats.forEach((beat, index) => {
   play.textContent = "▶";
   play.setAttribute("aria-label", "Play " + beat.title);
 
-  play.addEventListener("click", () => playBeat(index));
+  play.addEventListener("click", () => {
+    if (currentIndex === index) {
+      togglePlayback();
+    } else {
+      selectBeat(index, true);
+    }
+  });
 
   const info = document.createElement("div");
   info.className = "beat-info";
@@ -598,68 +978,76 @@ beats.forEach((beat, index) => {
 
   const meta = document.createElement("div");
   meta.className = "beat-meta";
-  meta.textContent = beat.bpm + " BPM  ·  " + beat.key;
+  meta.textContent = beat.bpm + " BPM · " + beat.key;
 
   info.append(title, meta);
 
   const price = document.createElement("div");
   price.className = "beat-price";
-  price.innerHTML = "<small>STARTING AT</small><strong>€19.99</strong>";
+
+  const label = document.createElement("small");
+  label.textContent = "STARTING AT";
+
+  const amount = document.createElement("strong");
+  amount.textContent = "€19.99";
+
+  price.append(label, amount);
 
   card.append(play, info, price);
+
   grid.appendChild(card);
 });
 
-function playBeat(index) {
-  const beat = beats[index];
+/* PLAYER BUTTONS */
 
-  if (currentIndex === index) {
-    if (audio.paused) {
-      audio.play().catch(() => {
-        nowMeta.textContent = "Unable to play this file";
-      });
-    } else {
-      audio.pause();
-    }
-    return;
-  }
+mainPlay.addEventListener("click", togglePlayback);
+prevBeat.addEventListener("click", playPrevious);
+nextBeat.addEventListener("click", playNext);
 
-  currentIndex = index;
-  audio.src = "audio/" + encodeURIComponent(beat.file);
-  nowPlaying.textContent = beat.title;
-  nowMeta.textContent = beat.bpm + " BPM · " + beat.key;
-  audio.play().then(() => {
-    mainPlay.textContent = "Ⅱ";
-  }).catch(() => {
-    mainPlay.textContent = "▶";
-    nowMeta.textContent = "Audio unavailable — check the file";
-  });
-}
+/* AUDIO EVENTS */
 
-mainPlay.addEventListener("click", () => {
-  if (currentIndex === -1) {
-    playBeat(0);
-    return;
-  }
+audio.addEventListener("play", updatePlayIcon);
+audio.addEventListener("pause", updatePlayIcon);
 
-  if (audio.paused) {
-    audio.play().catch(() => {});
-  } else {
-    audio.pause();
-  }
+audio.addEventListener("loadedmetadata", () => {
+  updateTimeline();
 });
 
-audio.addEventListener("play", () => {
-  mainPlay.textContent = "Ⅱ";
+audio.addEventListener("timeupdate", () => {
+  if (!isSeeking) updateTimeline();
 });
 
-audio.addEventListener("pause", () => {
-  mainPlay.textContent = "▶";
-});
+audio.addEventListener("durationchange", updateTimeline);
 
 audio.addEventListener("ended", () => {
-  mainPlay.textContent = "▶";
+  updatePlayIcon();
+  currentTime.textContent = formatTime(audio.duration);
+  seekSlider.value = 100;
 });
+
+/* SEEK SLIDER */
+
+seekSlider.addEventListener("input", () => {
+  isSeeking = true;
+
+  if (Number.isFinite(audio.duration)) {
+    const previewTime =
+      (seekSlider.value / 100) * audio.duration;
+
+    currentTime.textContent = formatTime(previewTime);
+  }
+});
+
+seekSlider.addEventListener("change", () => {
+  if (Number.isFinite(audio.duration)) {
+    audio.currentTime =
+      (seekSlider.value / 100) * audio.duration;
+  }
+
+  isSeeking = false;
+  updateTimeline();
+});
+
 </script>
 
 </body>
