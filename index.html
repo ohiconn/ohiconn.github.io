@@ -11,7 +11,6 @@
 :root {
   --bg: #09070d;
   --panel: #12101a;
-  --panel2: #181421;
   --purple: #a855f7;
   --purple2: #7026b9;
   --gold: #d7b879;
@@ -21,7 +20,6 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-
 html { scroll-behavior: smooth; }
 
 body {
@@ -32,9 +30,9 @@ body {
 }
 
 a { color: inherit; text-decoration: none; }
+button { font: inherit; border: none; background: none; cursor: pointer; }
 
-button { font: inherit; }
-
+/* HEADER */
 header {
   height: 78px;
   padding: 0 7%;
@@ -42,206 +40,196 @@ header {
   align-items: center;
   justify-content: space-between;
   border-bottom: 1px solid var(--border);
-  background: rgba(9,7,13,.92);
+  background: rgba(9,7,13,.85);
   position: sticky;
   top: 0;
-  z-index: 20;
-  backdrop-filter: blur(15px);
+  z-index: 100;
+  backdrop-filter: blur(18px);
 }
 
 .logo {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 25px;
+  font-size: 24px;
   font-weight: 700;
   letter-spacing: 3px;
 }
-
 .logo span { color: var(--gold); }
 
-nav { display: flex; gap: 30px; }
-
+nav { display: flex; gap: 32px; }
 nav a {
   font-size: 11px;
   letter-spacing: 2px;
   color: #c6bfce;
   transition: .25s;
 }
-
 nav a:hover { color: var(--gold); }
 
+/* HERO - ESTETICA CINEMATOGRAFICA */
 .hero {
-  min-height: 610px;
-  padding: 100px 8%;
+  min-height: 100vh;
+  padding: 120px 8% 80px;
   display: flex;
   align-items: center;
   position: relative;
   overflow: hidden;
-  background:
-    radial-gradient(ellipse at 75% 50%, rgba(116,39,174,.22), transparent 43%),
-    linear-gradient(120deg,#09070d,#100b19 60%,#0b0810);
+  background: 
+    radial-gradient(ellipse at 70% 40%, rgba(112, 38, 185, 0.25), transparent 50%),
+    radial-gradient(ellipse at 20% 80%, rgba(168, 85, 247, 0.12), transparent 40%),
+    linear-gradient(160deg, #09070d 0%, #110c1a 50%, #0a0810 100%);
 }
 
-.hero::after {
-  content: "";
+.hero-sculpture {
   position: absolute;
-  width: 440px;
-  height: 440px;
-  right: 12%;
+  right: 5%;
   top: 50%;
-  transform: translateY(-50%) rotate(18deg);
-  border: 1px solid rgba(192,139,255,.18);
-  box-shadow: 0 0 100px rgba(139,53,220,.13), inset 0 0 80px rgba(139,53,220,.08);
-  border-radius: 48%;
+  transform: translateY(-50%);
+  width: min(520px, 45vw);
+  height: auto;
+  z-index: 1;
+  filter: drop-shadow(0 0 60px rgba(168, 85, 247, 0.25));
+  opacity: 0.95;
 }
 
 .hero-content {
   position: relative;
-  z-index: 2;
-  max-width: 650px;
+  z-index: 5;
+  max-width: 700px;
 }
 
 .eyebrow {
   color: var(--gold);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 5px;
-  margin-bottom: 22px;
+  margin-bottom: 24px;
+  font-weight: 500;
 }
 
 .hero h1 {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(58px,9vw,108px);
-  letter-spacing: -7px;
-  line-height: .95;
+  font-size: clamp(64px, 11vw, 120px);
+  letter-spacing: -6px;
+  line-height: 0.9;
   font-weight: 700;
+  margin-bottom: 10px;
 }
 
-.hero h1 span {
+.hero h1 .outline {
   color: transparent;
-  -webkit-text-stroke: 1px var(--gold);
+  -webkit-text-stroke: 1.5px var(--gold);
 }
 
 .hero p {
   color: #b6adbf;
-  line-height: 1.8;
-  max-width: 440px;
-  margin: 27px 0 35px;
-  font-size: 14px;
+  line-height: 1.75;
+  max-width: 420px;
+  margin: 28px 0 40px;
+  font-size: 15px;
 }
 
 .primary-btn {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px 27px;
-  background: linear-gradient(110deg,#a855f7,#7628b6);
+  padding: 17px 32px;
+  background: linear-gradient(110deg, #a855f7, #6b21a8);
   color: white;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 2px;
   font-weight: 700;
-  border: 0;
-  cursor: pointer;
-  transition: .25s;
+  transition: .3s;
 }
-
 .primary-btn:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 30px rgba(168,85,247,.25);
+  box-shadow: 0 12px 40px rgba(168,85,247,.35);
 }
 
+/* SECTIONS */
 .section {
-  padding: 95px 8%;
+  padding: 100px 8%;
   scroll-margin-top: 80px;
 }
 
 .section-heading {
   display: flex;
-  align-items: end;
+  align-items: flex-end;
   justify-content: space-between;
   gap: 20px;
-  margin-bottom: 40px;
+  margin-bottom: 45px;
 }
 
 .section-label {
   color: var(--gold);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 4px;
   margin-bottom: 12px;
 }
 
 .section-heading h2 {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(32px,5vw,47px);
+  font-size: clamp(34px, 5vw, 48px);
   letter-spacing: -1.5px;
 }
 
 .section-heading p {
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
 }
 
-/* ===== BEATS - DUE FILE ORIZZONTALI ===== */
+/* BEATS - DUE FILE ORIZZONTALI */
 .beats-grid {
   display: grid;
   grid-template-rows: auto auto;
   grid-auto-flow: column;
-  grid-auto-columns: 340px;
-  gap: 14px;
+  grid-auto-columns: 360px;
+  gap: 16px;
   overflow-x: auto;
   overflow-y: hidden;
-  padding-bottom: 18px;
+  padding-bottom: 20px;
   scroll-snap-type: x mandatory;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: thin;
-  scrollbar-color: rgba(168, 85, 247, 0.45) transparent;
+  scrollbar-color: rgba(168, 85, 247, 0.5) transparent;
 }
 
-.beats-grid::-webkit-scrollbar {
-  height: 6px;
-}
-
-.beats-grid::-webkit-scrollbar-track {
-  background: transparent;
-}
-
+.beats-grid::-webkit-scrollbar { height: 6px; }
+.beats-grid::-webkit-scrollbar-track { background: transparent; }
 .beats-grid::-webkit-scrollbar-thumb {
-  background: rgba(168, 85, 247, 0.45);
+  background: rgba(168, 85, 247, 0.5);
   border-radius: 10px;
 }
 
 .beat-card {
   scroll-snap-align: start;
-  background: linear-gradient(130deg,#171320,#100e16);
+  background: linear-gradient(145deg, #1a1524, #100e18);
   border: 1px solid var(--border);
-  padding: 22px 20px;
+  padding: 24px 22px;
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 18px;
   transition: .25s;
-  min-width: 0;
 }
 
 .beat-card:hover {
-  border-color: rgba(168,85,247,.45);
-  transform: translateY(-2px);
+  border-color: rgba(168,85,247,.5);
+  transform: translateY(-3px);
 }
 
 .beat-card.selected {
   border-color: var(--purple);
-  box-shadow: 0 0 22px rgba(168,85,247,.16);
-  background: linear-gradient(130deg,#21142e,#130e1c);
+  box-shadow: 0 0 30px rgba(168,85,247,.2);
+  background: linear-gradient(145deg, #241832, #15101f);
 }
 
 .beat-play {
-  width: 46px;
-  height: 46px;
-  flex: 0 0 46px;
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
   border-radius: 50%;
-  border: 1px solid rgba(215,184,121,.5);
-  background: transparent;
+  border: 1px solid rgba(215,184,121,.55);
   color: var(--gold);
-  cursor: pointer;
-  font-size: 15px;
+  font-size: 16px;
   transition: .2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .beat-play:hover {
@@ -250,84 +238,78 @@ nav a:hover { color: var(--gold); }
   border-color: var(--purple);
 }
 
-.beat-info { flex: 1; min-width: 0; }
-
 .beat-info h3 {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 16px;
+  font-size: 17px;
   letter-spacing: 1px;
   margin-bottom: 6px;
 }
 
 .beat-meta {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 1px;
 }
 
 .beat-price {
   color: var(--gold);
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 1px;
   white-space: nowrap;
-  text-align: right;
+  margin-left: auto;
 }
 
+/* LICENSES */
 .licenses {
-  background: #0e0b14;
+  background: #0c0a12;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
 
 .license-grid {
   display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
-  gap: 17px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
 }
 
 .license-card {
-  background: linear-gradient(145deg,#191421,#100d16);
+  background: linear-gradient(160deg, #191421, #0f0c16);
   border: 1px solid var(--border);
-  padding: 30px 25px;
+  padding: 36px 28px;
   position: relative;
 }
 
 .license-card.featured {
-  border-color: rgba(168,85,247,.65);
-  box-shadow: 0 0 30px rgba(168,85,247,.09);
+  border-color: rgba(168,85,247,.7);
+  box-shadow: 0 0 40px rgba(168,85,247,.12);
 }
 
 .popular {
   color: var(--gold);
-  font-size: 9px;
+  font-size: 10px;
   letter-spacing: 2px;
-  margin-bottom: 17px;
+  margin-bottom: 18px;
 }
 
 .license-card h3 {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 19px;
+  font-size: 20px;
   letter-spacing: 1px;
 }
 
 .license-price {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: 35px;
+  font-size: 38px;
   font-weight: 700;
-  margin: 20px 0;
-}
-
-.license-price span {
-  color: var(--muted);
-  font-size: 12px;
+  margin: 22px 0;
 }
 
 .license-card ul {
   list-style: none;
   color: #b9b1c2;
-  font-size: 12px;
-  line-height: 2.5;
-  margin-bottom: 24px;
+  font-size: 13px;
+  line-height: 2.4;
+  margin-bottom: 28px;
 }
 
 .license-card li::before {
@@ -342,10 +324,10 @@ nav a:hover { color: var(--gold); }
   text-align: center;
   border: 1px solid rgba(215,184,121,.5);
   color: var(--gold);
-  padding: 14px;
-  font-size: 10px;
+  padding: 15px;
+  font-size: 11px;
   letter-spacing: 2px;
-  transition: .2s;
+  transition: .25s;
 }
 
 .license-btn:hover {
@@ -356,90 +338,84 @@ nav a:hover { color: var(--gold); }
 
 .license-note {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.8;
-  margin-top: 25px;
+  margin-top: 30px;
 }
 
+/* CONTACT */
 .contact {
   text-align: center;
-  padding-bottom: 145px;
+  padding-bottom: 160px;
 }
 
 .contact h2 {
   font-family: 'Space Grotesk', sans-serif;
-  font-size: clamp(35px,6vw,55px);
-  margin-bottom: 15px;
+  font-size: clamp(36px, 6vw, 56px);
+  margin-bottom: 16px;
 }
 
 .contact > p {
   color: var(--muted);
-  font-size: 13px;
-  margin-bottom: 35px;
+  font-size: 14px;
+  margin-bottom: 40px;
 }
 
 .contact-links {
   display: flex;
   justify-content: center;
-  align-items: center;
-  gap: 16px;
+  gap: 18px;
   flex-wrap: wrap;
 }
 
 .contact-link {
-  min-width: 250px;
-  padding: 18px 22px;
+  min-width: 260px;
+  padding: 20px 24px;
   background: var(--panel);
   border: 1px solid var(--border);
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 12px;
-  font-size: 12px;
-  letter-spacing: .5px;
+  font-size: 13px;
   transition: .25s;
 }
 
 .contact-link:hover {
   border-color: var(--purple);
   color: var(--gold);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
 }
 
-.instagram-icon {
-  width: 19px;
-  height: 19px;
-  flex: 0 0 19px;
-}
-
+/* FOOTER */
 footer {
   border-top: 1px solid var(--border);
-  padding: 27px 8% 115px;
+  padding: 28px 8% 120px;
   display: flex;
   justify-content: space-between;
   align-items: center;
   color: #777080;
-  font-size: 10px;
+  font-size: 11px;
   letter-spacing: 1px;
 }
 
 .footer-logo {
   color: var(--white);
-  font-family: 'Space Grotesk',sans-serif;
+  font-family: 'Space Grotesk', sans-serif;
   font-weight: 700;
   letter-spacing: 2px;
   font-size: 15px;
 }
 
-/* ===== PLAYER BAR ===== */
+/* PLAYER */
 .player {
   position: fixed;
-  z-index: 50;
+  z-index: 200;
   bottom: 0;
   left: 0;
   width: 100%;
-  background: rgba(15,12,21,.97);
-  border-top: 1px solid rgba(168,85,247,.4);
+  background: rgba(12, 10, 18, 0.97);
+  border-top: 1px solid rgba(168,85,247,.45);
   backdrop-filter: blur(20px);
   display: flex;
   flex-direction: column;
@@ -447,66 +423,60 @@ footer {
 
 .timeline {
   width: 100%;
-  padding: 0;
-  display: flex;
-  align-items: center;
-  gap: 0;
+  height: 4px;
+  background: rgba(255,255,255,.08);
 }
 
 .timeline input {
   width: 100%;
-  height: 5px;
+  height: 4px;
   accent-color: var(--purple);
   cursor: pointer;
   margin: 0;
-  border-radius: 0;
+  display: block;
 }
 
 .player-bottom {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  gap: 25px;
-  padding: 12px 5%;
-  min-height: 70px;
+  gap: 20px;
+  padding: 14px 5%;
+  min-height: 72px;
 }
-
-.player-track { min-width: 0; }
 
 .player-track strong {
   display: block;
-  font-size: 13px;
+  font-size: 14px;
   letter-spacing: 1px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  margin-bottom: 3px;
 }
 
 .player-track span {
   color: var(--muted);
-  font-size: 11px;
+  font-size: 12px;
 }
 
 .player-controls {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 22px;
 }
 
 .player-controls button {
-  background: none;
   color: var(--white);
-  border: 0;
-  cursor: pointer;
-  font-size: 17px;
+  font-size: 18px;
 }
 
 .player-controls .main-play {
-  width: 42px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   background: var(--purple);
   border-radius: 50%;
-  font-size: 15px;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .time-display {
@@ -514,45 +484,42 @@ footer {
   justify-content: flex-end;
   gap: 8px;
   color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 0.5px;
+  font-size: 12px;
 }
 
-@media(max-width:750px) {
-  header { padding: 0 5%; height: 70px; }
-  .logo { font-size: 20px; }
-  nav { gap: 13px; }
-  nav a { font-size: 9px; letter-spacing: 1px; }
-  .hero { min-height: 530px; padding: 85px 7%; }
-  .hero::after { right: -230px; opacity: .6; }
-  .hero h1 { letter-spacing: -4px; }
-  .section { padding: 70px 6%; }
-  .section-heading { align-items: start; flex-direction: column; }
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .hero-sculpture {
+    opacity: 0.35;
+    right: -10%;
+    width: 60vw;
+  }
+  .license-grid {
+    grid-template-columns: 1fr;
+  }
   .beats-grid {
-    grid-auto-columns: 300px;
+    grid-auto-columns: 320px;
+  }
+}
+
+@media (max-width: 600px) {
+  .hero {
+    min-height: 85vh;
+    padding: 100px 6% 60px;
+  }
+  .hero h1 {
+    letter-spacing: -3px;
+  }
+  .beats-grid {
+    grid-auto-columns: 290px;
   }
   .player-bottom {
     grid-template-columns: 1fr auto;
-    gap: 12px;
-    padding: 10px 4%;
   }
   .time-display {
     grid-column: 1 / -1;
     justify-content: center;
-    margin-top: 4px;
-  }
-  .player-controls { gap: 14px; }
-  footer { padding-bottom: 125px; }
-}
-
-@media(max-width:420px) {
-  nav { gap: 9px; }
-  nav a { font-size: 8px; }
-  .beat-card { padding: 16px; gap: 12px; }
-  .beat-price { font-size: 9px; }
-  .contact-link { min-width: 100%; }
-  .beats-grid {
-    grid-auto-columns: 270px;
+    margin-top: 6px;
   }
 }
 </style>
@@ -570,111 +537,104 @@ footer {
 </header>
 
 <main>
-<section class="hero">
-  <div class="hero-content">
-    <div class="eyebrow">INDEPENDENT MUSIC PRODUCER</div>
-    <h1>ICONN<br><span>BEATS.</span></h1>
-    <p>Premium instrumentals. Distinct identity. Find the sound for your next project.</p>
-    <a href="#beats" class="primary-btn">EXPLORE THE STORE</a>
-  </div>
-</section>
+  <!-- HERO -->
+  <section class="hero">
+    <!-- 
+      METTI QUI LA TUA SCULTURA PRINCIPALE 
+      Esempio: <img src="images/image.jpg" class="hero-sculpture" alt="ICONN Sculpture">
+    -->
+    <img src="images/sculpture-main.jpg" class="hero-sculpture" alt="ICONN Sculpture" onerror="this.style.display='none'">
 
-<section class="section" id="beats">
-  <div class="section-heading">
-    <div>
-      <div class="section-label">THE COLLECTION</div>
-      <h2>Latest Beats.</h2>
+    <div class="hero-content">
+      <div class="eyebrow">INDEPENDENT MUSIC PRODUCER</div>
+      <h1>ICONN<br><span class="outline">BEATS.</span></h1>
+      <p>Premium instrumentals. Distinct identity. Find the sound for your next project.</p>
+      <a href="#beats" class="primary-btn">EXPLORE THE STORE</a>
     </div>
-    <p>SELECT A BEAT AND PRESS PLAY.</p>
-  </div>
-  <div class="beats-grid" id="beatsGrid"></div>
-</section>
+  </section>
 
-<section class="section licenses" id="licenses">
-  <div class="section-heading">
-    <div>
-      <div class="section-label">CHOOSE YOUR RIGHTS</div>
-      <h2>Licenses.</h2>
+  <!-- BEATS -->
+  <section class="section" id="beats">
+    <div class="section-heading">
+      <div>
+        <div class="section-label">THE COLLECTION</div>
+        <h2>Latest Beats.</h2>
+      </div>
+      <p>SELECT A BEAT AND PRESS PLAY.</p>
     </div>
-    <p>FIND THE RIGHT LICENSE FOR YOUR PROJECT.</p>
-  </div>
+    <div class="beats-grid" id="beatsGrid"></div>
+  </section>
 
-  <div class="license-grid">
-    <article class="license-card">
-      <h3>BASIC LEASE</h3>
-      <div class="license-price">€19.99</div>
-      <ul>
-        <li>MP3 file</li>
-        <li>Non-exclusive license</li>
-        <li>Limited usage</li>
-        <li>Digital delivery</li>
-      </ul>
-      <a class="license-btn" href="#contact">REQUEST LICENSE</a>
-    </article>
+  <!-- LICENSES -->
+  <section class="section licenses" id="licenses">
+    <div class="section-heading">
+      <div>
+        <div class="section-label">CHOOSE YOUR RIGHTS</div>
+        <h2>Licenses.</h2>
+      </div>
+      <p>FIND THE RIGHT LICENSE FOR YOUR PROJECT.</p>
+    </div>
 
-    <article class="license-card featured">
-      <div class="popular">MOST POPULAR</div>
-      <h3>PREMIUM LEASE</h3>
-      <div class="license-price">€39.99</div>
-      <ul>
-        <li>MP3 + WAV files</li>
-        <li>Non-exclusive license</li>
-        <li>Expanded usage</li>
-        <li>Digital delivery</li>
-      </ul>
-      <a class="license-btn" href="#contact">REQUEST LICENSE</a>
-    </article>
+    <div class="license-grid">
+      <article class="license-card">
+        <h3>BASIC LEASE</h3>
+        <div class="license-price">€19.99</div>
+        <ul>
+          <li>MP3 file</li>
+          <li>Non-exclusive license</li>
+          <li>Limited usage</li>
+          <li>Digital delivery</li>
+        </ul>
+        <a class="license-btn" href="#contact">REQUEST LICENSE</a>
+      </article>
 
-    <article class="license-card">
-      <h3>UNLIMITED LEASE</h3>
-      <div class="license-price">€79.99</div>
-      <ul>
-        <li>MP3 + WAV + stems</li>
-        <li>Non-exclusive license</li>
-        <li>Extended usage</li>
-        <li>Digital delivery</li>
-      </ul>
-      <a class="license-btn" href="#contact">REQUEST LICENSE</a>
-    </article>
-  </div>
+      <article class="license-card featured">
+        <div class="popular">MOST POPULAR</div>
+        <h3>PREMIUM LEASE</h3>
+        <div class="license-price">€39.99</div>
+        <ul>
+          <li>MP3 + WAV files</li>
+          <li>Non-exclusive license</li>
+          <li>Expanded usage</li>
+          <li>Digital delivery</li>
+        </ul>
+        <a class="license-btn" href="#contact">REQUEST LICENSE</a>
+      </article>
 
-  <p class="license-note">
-    All leases are non-exclusive. Exclusive rights are available upon request and require a separate written agreement defining the terms and rights of use. Usage conditions are subject to the individual license agreement.
-  </p>
-</section>
+      <article class="license-card">
+        <h3>UNLIMITED LEASE</h3>
+        <div class="license-price">€79.99</div>
+        <ul>
+          <li>MP3 + WAV + stems</li>
+          <li>Non-exclusive license</li>
+          <li>Extended usage</li>
+          <li>Digital delivery</li>
+        </ul>
+        <a class="license-btn" href="#contact">REQUEST LICENSE</a>
+      </article>
+    </div>
 
-<section class="section contact" id="contact">
-  <div class="section-label">LET'S CONNECT</div>
-  <h2>Get In Touch.</h2>
-  <p>For licenses, collaborations and business inquiries.</p>
+    <p class="license-note">
+      All leases are non-exclusive. Exclusive rights are available upon request and require a separate written agreement defining the terms and rights of use.
+    </p>
+  </section>
 
-  <div class="contact-links">
-    <a class="contact-link" href="mailto:pprodbyicon@gmail.com">
-      <span aria-hidden="true">✉</span>
-      <span>pprodbyicon@gmail.com</span>
-    </a>
+  <!-- CONTACT -->
+  <section class="section contact" id="contact">
+    <div class="section-label">LET'S CONNECT</div>
+    <h2>Get In Touch.</h2>
+    <p>For licenses, collaborations and business inquiries.</p>
 
-    <a class="contact-link"
-       href="https://www.instagram.com/pprodbyiconn/"
-       target="_blank"
-       rel="noopener noreferrer"
-       aria-label="Visit ICONN on Instagram (opens in a new tab)">
-
-      <svg class="instagram-icon" viewBox="0 0 24 24"
-           fill="none" xmlns="http://www.w3.org/2000/svg"
-           aria-hidden="true">
-        <rect x="3" y="3" width="18" height="18" rx="5"
-              stroke="currentColor" stroke-width="1.8"/>
-        <circle cx="12" cy="12" r="4"
-                stroke="currentColor" stroke-width="1.8"/>
-        <circle cx="17.6" cy="6.7" r="1.1"
-                fill="currentColor"/>
-      </svg>
-
-      <span>@pprodbyiconn</span>
-    </a>
-  </div>
-</section>
+    <div class="contact-links">
+      <a class="contact-link" href="mailto:pprodbyicon@gmail.com">
+        <span>✉</span>
+        <span>pprodbyicon@gmail.com</span>
+      </a>
+      <a class="contact-link" href="https://www.instagram.com/pprodbyiconn/" target="_blank" rel="noopener">
+        <span>@pprodbyiconn</span>
+      </a>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -684,23 +644,19 @@ footer {
 
 <!-- PLAYER -->
 <div class="player">
-  <!-- Barra di avanzamento a tutta larghezza in alto -->
   <div class="timeline">
     <input id="seekBar" type="range" min="0" max="100" value="0">
   </div>
-
   <div class="player-bottom">
     <div class="player-track">
       <strong id="playerTitle">SELECT A BEAT</strong>
       <span id="playerSubtitle">ICONN BEATS</span>
     </div>
-
     <div class="player-controls">
-      <button id="prevBtn" aria-label="Previous beat">|◀</button>
-      <button class="main-play" id="playBtn" aria-label="Play">▶</button>
-      <button id="nextBtn" aria-label="Next beat">▶|</button>
+      <button id="prevBtn">|◀</button>
+      <button class="main-play" id="playBtn">▶</button>
+      <button id="nextBtn">▶|</button>
     </div>
-
     <div class="time-display">
       <span id="currentTime">0:00</span>
       <span>/</span>
@@ -747,119 +703,66 @@ const playerSubtitle = document.getElementById("playerSubtitle");
 let currentIndex = -1;
 let isSeeking = false;
 
-function formatTime(seconds) {
-  if (!Number.isFinite(seconds)) return "0:00";
-  const mins = Math.floor(seconds / 60);
-  const secs = Math.floor(seconds % 60);
-  return mins + ":" + String(secs).padStart(2, "0");
+function formatTime(s) {
+  if (!Number.isFinite(s)) return "0:00";
+  const m = Math.floor(s / 60);
+  const sec = Math.floor(s % 60);
+  return m + ":" + String(sec).padStart(2, "0");
 }
 
 function renderBeats() {
   grid.innerHTML = "";
-
   beats.forEach((beat, index) => {
     const card = document.createElement("article");
     card.className = "beat-card";
-    card.dataset.index = index;
-
-    const button = document.createElement("button");
-    button.className = "beat-play";
-    button.type = "button";
-    button.setAttribute("aria-label", "Play " + beat.title);
-    button.textContent = "▶";
-
-    button.addEventListener("click", () => {
-      if (currentIndex === index) {
-        togglePlayback();
-      } else {
-        loadBeat(index, true);
-      }
+    card.innerHTML = `
+      <button class="beat-play" type="button">▶</button>
+      <div class="beat-info">
+        <h3>${beat.title}</h3>
+        <div class="beat-meta">${beat.bpm} BPM  •  ${beat.key}</div>
+      </div>
+      <div class="beat-price">STARTING AT €19.99</div>
+    `;
+    card.querySelector(".beat-play").addEventListener("click", () => {
+      if (currentIndex === index) togglePlayback();
+      else loadBeat(index, true);
     });
-
-    const info = document.createElement("div");
-    info.className = "beat-info";
-
-    const title = document.createElement("h3");
-    title.textContent = beat.title;
-
-    const meta = document.createElement("div");
-    meta.className = "beat-meta";
-    meta.textContent = beat.bpm + " BPM  •  " + beat.key;
-
-    info.appendChild(title);
-    info.appendChild(meta);
-
-    const price = document.createElement("div");
-    price.className = "beat-price";
-    price.textContent = "STARTING AT €19.99";
-
-    card.appendChild(button);
-    card.appendChild(info);
-    card.appendChild(price);
     grid.appendChild(card);
   });
-
   updateSelected();
 }
 
 function updateSelected() {
-  document.querySelectorAll(".beat-card").forEach((card, index) => {
-    const selected = index === currentIndex;
+  document.querySelectorAll(".beat-card").forEach((card, i) => {
+    const selected = i === currentIndex;
     card.classList.toggle("selected", selected);
-
-    const button = card.querySelector(".beat-play");
-    if (button) {
-      button.textContent = selected && !audio.paused ? "Ⅱ" : "▶";
-      button.setAttribute(
-        "aria-label",
-        (selected && !audio.paused ? "Pause " : "Play ") + beats[index].title
-      );
-    }
+    const btn = card.querySelector(".beat-play");
+    if (btn) btn.textContent = selected && !audio.paused ? "Ⅱ" : "▶";
   });
 }
 
 function loadBeat(index, autoplay) {
   if (index < 0 || index >= beats.length) return;
-
   currentIndex = index;
   const beat = beats[index];
-
   audio.src = "audio/" + encodeURIComponent(beat.file);
   audio.load();
-
   playerTitle.textContent = beat.title;
   playerSubtitle.textContent = beat.bpm + " BPM  •  " + beat.key;
-
   seekBar.value = 0;
   currentTimeEl.textContent = "0:00";
   durationEl.textContent = "0:00";
-
   updateSelected();
-
   if (autoplay) {
-    audio.play().then(() => {
-      playBtn.textContent = "Ⅱ";
-      updateSelected();
-    }).catch(() => {
-      playBtn.textContent = "▶";
-      updateSelected();
-    });
-  } else {
-    playBtn.textContent = "▶";
+    audio.play().then(() => { playBtn.textContent = "Ⅱ"; updateSelected(); })
+               .catch(() => { playBtn.textContent = "▶"; });
   }
 }
 
 function togglePlayback() {
-  if (currentIndex === -1) {
-    loadBeat(0, true);
-    return;
-  }
-
+  if (currentIndex === -1) return loadBeat(0, true);
   if (audio.paused) {
-    audio.play().then(() => {
-      playBtn.textContent = "Ⅱ";
-      updateSelected();
-    }).catch(() => {});
+    audio.play().then(() => { playBtn.textContent = "Ⅱ"; updateSelected(); });
   } else {
     audio.pause();
     playBtn.textContent = "▶";
@@ -867,71 +770,41 @@ function togglePlayback() {
   }
 }
 
-function nextBeat() {
-  const next = currentIndex < 0 ? 0 : (currentIndex + 1) % beats.length;
-  loadBeat(next, true);
-}
-
-function previousBeat() {
-  const previous = currentIndex < 0
-    ? 0
-    : (currentIndex - 1 + beats.length) % beats.length;
-  loadBeat(previous, true);
-}
-
 playBtn.addEventListener("click", togglePlayback);
-document.getElementById("nextBtn").addEventListener("click", nextBeat);
-document.getElementById("prevBtn").addEventListener("click", previousBeat);
+document.getElementById("nextBtn").addEventListener("click", () => {
+  loadBeat(currentIndex < 0 ? 0 : (currentIndex + 1) % beats.length, true);
+});
+document.getElementById("prevBtn").addEventListener("click", () => {
+  loadBeat(currentIndex < 0 ? 0 : (currentIndex - 1 + beats.length) % beats.length, true);
+});
 
 audio.addEventListener("loadedmetadata", () => {
   durationEl.textContent = formatTime(audio.duration);
 });
-
 audio.addEventListener("timeupdate", () => {
-  if (!isSeeking && Number.isFinite(audio.duration) && audio.duration > 0) {
+  if (!isSeeking && audio.duration) {
     seekBar.value = (audio.currentTime / audio.duration) * 100;
   }
   currentTimeEl.textContent = formatTime(audio.currentTime);
 });
-
 seekBar.addEventListener("input", () => {
   isSeeking = true;
-  if (Number.isFinite(audio.duration) && audio.duration > 0) {
-    currentTimeEl.textContent = formatTime(
-      (Number(seekBar.value) / 100) * audio.duration
-    );
+  if (audio.duration) {
+    currentTimeEl.textContent = formatTime((seekBar.value / 100) * audio.duration);
   }
 });
-
 seekBar.addEventListener("change", () => {
-  if (Number.isFinite(audio.duration) && audio.duration > 0) {
-    audio.currentTime = (Number(seekBar.value) / 100) * audio.duration;
-  }
+  if (audio.duration) audio.currentTime = (seekBar.value / 100) * audio.duration;
   isSeeking = false;
 });
-
-audio.addEventListener("play", () => {
-  playBtn.textContent = "Ⅱ";
-  updateSelected();
-});
-
-audio.addEventListener("pause", () => {
-  playBtn.textContent = "▶";
-  updateSelected();
-});
-
-audio.addEventListener("ended", nextBeat);
-
-audio.addEventListener("error", () => {
-  if (currentIndex !== -1) {
-    console.warn("Could not load audio file:", beats[currentIndex].file);
-  }
+audio.addEventListener("play", () => { playBtn.textContent = "Ⅱ"; updateSelected(); });
+audio.addEventListener("pause", () => { playBtn.textContent = "▶"; updateSelected(); });
+audio.addEventListener("ended", () => {
+  loadBeat((currentIndex + 1) % beats.length, true);
 });
 
 document.getElementById("year").textContent = new Date().getFullYear();
-
 renderBeats();
 </script>
-
 </body>
 </html>
