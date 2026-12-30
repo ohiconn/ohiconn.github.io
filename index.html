@@ -81,11 +81,11 @@ nav a:hover { color: var(--gold); }
   display: flex;
   align-items: center;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
   isolation: isolate;
+  z-index: 2;
 
   background-color: #09070e;
-
   background-image:
     linear-gradient(
       to bottom,
@@ -98,27 +98,44 @@ nav a:hover { color: var(--gold); }
   background-position: center center;
   background-repeat: no-repeat;
 }
-}
+
 .hero::after {
-  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-  background: linear-gradient(90deg, rgba(8,6,13,.96) 0%, rgba(8,6,13,.76) 34%, rgba(8,6,13,.05) 72%, rgba(8,6,13,.2) 100%),
-              linear-gradient(0deg, #08060d 0%, transparent 20%, transparent 82%, rgba(8,6,13,.3) 100%);
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(8,6,13,.96) 0%, rgba(8,6,13,.76) 34%, rgba(8,6,13,.05) 72%, rgba(8,6,13,.2) 100%),
+    linear-gradient(0deg, #08060d 0%, transparent 20%, transparent 82%, rgba(8,6,13,.3) 100%);
 }
+/* SCULTURA - CENTRATA SUL CONFINE HOME / BEATS */
 .hero-sculpture {
   position: absolute;
   right: -2%;
-  top: 50%;
+  top: 100%;
   transform: translateY(-50%);
+
   width: min(1120px, 83vw);
-  height: 125%;
+  height: auto;
   max-height: none;
+  max-width: 83vw;
+
   object-fit: contain;
   object-position: center center;
-  z-index: 1;
+
+  z-index: 3;
   opacity: .96;
-  filter: saturate(.92) contrast(1.08)
-          drop-shadow(0 0 70px rgba(139,75,220,.2));
+
+  filter:
+    saturate(.92)
+    contrast(1.08)
+    drop-shadow(0 0 70px rgba(139,75,220,.2));
 }
+  /* MANTIENE LA SCULTURA VISIBILE SOPRA BEATS */
+#beats {
+  position: relative;
+  z-index: 1;
 }
 
 .hero-content {
@@ -530,7 +547,13 @@ footer {
 
 /* RESPONSIVE */
 @media (max-width: 900px) {
-  .hero-sculpture { opacity: .55; right: -24%; width: 115vw; object-position: 62% center; }
+.hero-sculpture {
+  opacity: .55;
+  right: -24%;
+  width: 115vw;
+  max-width: none;
+  object-position: 62% center;
+}
   .hero::after { background: linear-gradient(90deg, rgba(8,6,13,.88), rgba(8,6,13,.32)), linear-gradient(0deg,#08060d 0%,transparent 30%); }
   .license-grid {
     grid-template-columns: 1fr;
@@ -542,7 +565,13 @@ footer {
 
 @media (max-width: 600px) {
   .hero { min-height: 760px; padding: 100px 6% 70px; }
-  .hero-sculpture { width: 145vw; right: -52%; opacity: .48; object-position: 60% center; }
+.hero-sculpture {
+  width: 145vw;
+  max-width: none;
+  right: -52%;
+  opacity: .48;
+  object-position: 60% center;
+}
   .hero h1 {
     letter-spacing: -3px;
   }
